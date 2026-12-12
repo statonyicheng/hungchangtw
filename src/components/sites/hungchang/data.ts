@@ -131,6 +131,10 @@ export const registrationScope = [
   "其他與移民有關之|諮詢業務",
 ];
 
+// 線上諮詢表單：經 FormSubmit 寄出。主收件人第一次收到時須點信中的啟用連結。
+export const formEndpoint = "https://formsubmit.co/ajax/dixonyeh@gmail.com";
+export const formCc = "yicheng.zeng@staton.com.tw,dixon@hanqiaotw.com";
+
 export const privacyNotice = [
   "1. 本公司就申請聯絡人填具之上開資料，僅作服務聯繫之用。",
   "2. 本公司非經 貴客戶書面同意或依法律規定，不得將上開個人資料提供予第三人。",

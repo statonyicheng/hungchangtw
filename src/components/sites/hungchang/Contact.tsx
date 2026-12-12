@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { company, mapLink, mapSrc, privacyNotice } from "./data";
+import { company, formCc, formEndpoint, mapLink, mapSrc, privacyNotice } from "./data";
 import { SocialLinks } from "./Social";
 import { Nb } from "./Text";
 
@@ -36,7 +36,47 @@ function Flags() {
 
 export function Contact() {
   const [showNotice, setShowNotice] = useState(false);
-  const [status, setStatus] = useState<string | null>(null);
+  const [status, setStatus] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+  const [sending, setSending] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    if (fd.get("_honey")) return; // bot
+    const name = String(fd.get("name") || "").trim();
+    const email = String(fd.get("email") || "").trim();
+    const payload: Record<string, string> = {
+      姓名: name,
+      電話: String(fd.get("phone") || "").trim(),
+      Email: email || "（未填）",
+      國籍: String(fd.get("country") || "（未選）"),
+      諮詢內容: String(fd.get("message") || "").trim() || "（未填）",
+      _subject: `弘昌官網線上諮詢：${name}`,
+      _cc: formCc,
+      _template: "table",
+      _captcha: "false",
+    };
+    if (email) payload._replyto = email;
+
+    setSending(true);
+    setStatus(null);
+    try {
+      const res = await fetch(formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      if (!res.ok || String(data.success) !== "true") throw new Error("send failed");
+      form.reset();
+      setStatus({ kind: "ok", text: "已送出，謝謝您！專人會盡快與您聯絡。Đã gửi, cảm ơn bạn! / Terkirim, terima kasih!" });
+    } catch {
+      setStatus({ kind: "err", text: `送出失敗，請稍後再試，或直接來電 ${company.tel}。` });
+    } finally {
+      setSending(false);
+    }
+  }
 
   const rows: [string, React.ReactNode][] = [
     ["地址", <Nb key="a">{company.address}</Nb>],
@@ -105,13 +145,8 @@ export function Contact() {
             </a>
           </div>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setStatus("此為預覽版，表單尚未連接寄送服務，請直接來電 (03) 361-9923。");
-            }}
-            className="flex flex-col rounded-xl bg-white p-6 shadow-[0_6px_24px_rgba(16,40,90,0.07)] md:p-8"
-          >
+          <form onSubmit={handleSubmit} className="flex flex-col rounded-xl bg-white p-6 shadow-[0_6px_24px_rgba(16,40,90,0.07)] md:p-8">
+            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
             <h3 className="font-roboto text-xl font-bold text-hc-navy">線上諮詢 Tư vấn trực tuyến</h3>
             <p className="mt-1 font-quicksand text-sm text-[#555]">留下聯絡方式，專人將以中文、越文或印尼文回覆您。</p>
             <div className="mt-6 space-y-4">
@@ -147,11 +182,19 @@ export function Contact() {
               </div>
               <button
                 type="submit"
-                className="mt-3 h-12 w-full rounded-full bg-hc-blue font-quicksand text-base font-bold tracking-wide text-white transition-colors hover:bg-hc-navy"
+                disabled={sending}
+                className="mt-3 h-12 w-full rounded-full bg-hc-blue font-quicksand text-base font-bold tracking-wide text-white transition-colors hover:bg-hc-navy disabled:cursor-wait disabled:opacity-70"
               >
-                同意個資聲明並送出
+                {sending ? "送出中…" : "同意個資聲明並送出"}
               </button>
-              {status && <p className="mt-3 font-quicksand text-sm text-hc-brown">{status}</p>}
+              {status && (
+                <p
+                  role="status"
+                  className={`mt-3 rounded-lg px-4 py-3 font-quicksand text-sm ${status.kind === "ok" ? "bg-[#e8f6ec] text-[#1d6b34]" : "bg-[#fdecec] text-[#a12a2a]"}`}
+                >
+                  {status.text}
+                </p>
+              )}
             </div>
           </form>
         </div>
