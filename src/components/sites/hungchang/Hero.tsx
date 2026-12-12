@@ -57,7 +57,7 @@ export function Hero() {
         <h1 className="mt-4 font-roboto text-[38px] leading-tight font-bold tracking-[0.08em] md:text-[64px]">{company.nameZh}</h1>
         <p className="mt-2 font-roboto text-xs font-medium tracking-[0.18em] text-white/80 md:text-base">{company.nameEn}</p>
         <p className="mt-8 max-w-[620px] font-quicksand text-lg leading-8 font-bold md:text-2xl md:leading-10">
-          越南・印尼・柬埔寨 來台居留、定居、歸化
+          越南・印尼・柬埔寨 來臺居留、定居、歸化
           <br />
           移民署註冊登記 C0094 合法專業代辦
         </p>

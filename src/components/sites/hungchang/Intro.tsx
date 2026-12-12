@@ -24,7 +24,7 @@ export function Intro() {
             （註冊登記證第 {company.registration} 號），並為中華民國移民商業同業公會會員。
           </p>
           <p className="mt-4 font-quicksand text-base leading-8 text-[#333]">
-            我們專精越南、印尼、柬埔寨三國來台手續，從結婚來台、依親居留、永久居留到歸化定居，
+            我們專精越南、印尼、柬埔寨三國來臺手續，從結婚來臺、依親居留、永久居留到歸化定居，
             由領有移民署「移民專業人員資格證明書」的同仁親自辦理，合法、透明、可追蹤。
           </p>
           <div className="relative mt-8 grid grid-cols-2 gap-3">

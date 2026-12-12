@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
-import { company } from "./data";
+import { company, socials } from "./data";
+import { SocialIcon, SocialLinks } from "./Social";
 
 export function Footer() {
   return (
@@ -14,6 +15,7 @@ export function Footer() {
           <div>
             <p className="font-roboto text-base font-bold text-white">{company.nameZh}</p>
             <p className="font-roboto text-[11px] tracking-[0.1em]">{company.nameEn}</p>
+            <SocialLinks size="sm" className="mt-3" />
           </div>
         </div>
         <div className="font-quicksand text-sm leading-6 md:text-right">
@@ -42,7 +44,20 @@ export function FloatingButtons() {
   }, []);
 
   return (
-    <div className="fixed right-4 bottom-8 z-30 flex flex-col items-center gap-4 md:right-7">
+    <div className="fixed right-4 bottom-8 z-30 flex flex-col items-center gap-3 md:right-7">
+      {socials.map((s) => (
+        <a
+          key={s.key}
+          href={s.href || "#contact"}
+          target={s.href ? "_blank" : undefined}
+          rel={s.href ? "noreferrer" : undefined}
+          aria-label={s.label}
+          title={s.label}
+          className="rounded-full shadow-lg transition-transform hover:scale-105"
+        >
+          <SocialIcon name={s.key} className="size-12" />
+        </a>
+      ))}
       <a
         href={company.telHref}
         aria-label={`撥打電話 ${company.tel}`}

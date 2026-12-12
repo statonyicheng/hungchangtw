@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { company, mapSrc, privacyNotice } from "./data";
+import { SocialLinks } from "./Social";
 
 const fields = [
   { name: "name", label: "姓名 Họ tên / Nama", type: "text", required: true },
@@ -69,6 +70,10 @@ export function Contact() {
               <Flags />
               <p className="font-quicksand text-sm text-[#555]">移民署註冊登記 {company.registration}</p>
             </div>
+            <div className="mt-6 border-t border-hc-blue/10 pt-5">
+              <p className="font-quicksand text-sm font-bold text-hc-brown">加好友直接聊 Nhắn tin / Chat langsung</p>
+              <SocialLinks withLabel className="mt-3 gap-5" />
+            </div>
             <iframe title="弘昌移民服務有限公司地圖" src={mapSrc} loading="lazy" className="mt-6 h-[260px] w-full rounded-lg border-0" />
           </div>
 
@@ -96,7 +101,7 @@ export function Contact() {
                   <option>越南 Việt Nam</option>
                   <option>印尼 Indonesia</option>
                   <option>柬埔寨 Cambodia</option>
-                  <option>台灣 Taiwan</option>
+                  <option>臺灣 Taiwan</option>
                   <option>其他 Other</option>
                 </select>
               </label>

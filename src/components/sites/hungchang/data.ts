@@ -22,6 +22,15 @@ export const company = {
   wechat: "yemiyan001",
 };
 
+export type SocialKey = "line" | "whatsapp" | "tiktok";
+
+// 待客戶提供正式帳號連結；空字串時點擊會帶到「聯絡我們」區塊。
+export const socials: { key: SocialKey; label: string; href: string }[] = [
+  { key: "line", label: "LINE", href: "" },
+  { key: "whatsapp", label: "WhatsApp", href: "" },
+  { key: "tiktok", label: "TikTok", href: "" },
+];
+
 export const navItems = [
   { label: "首頁", href: "#top" },
   { label: "關於弘昌", href: "#about" },
@@ -44,15 +53,15 @@ export const langLabels: Record<Lang, string> = { zh: "中文", vi: "Tiếng Vi�
 
 export const intro: Record<Lang, { title: string; lines: string[] }> = {
   zh: {
-    title: "越南・印尼・柬埔寨 來台手續專業代辦",
+    title: "越南・印尼・柬埔寨 來臺手續專業代辦",
     lines: [
-      "1. 越南 / 印尼 / 柬埔寨配偶結婚來台：停留、依親居留、定居",
-      "2. 歸化我國國籍、放棄原國籍、初設戶籍申領台灣身分證",
+      "1. 越南 / 印尼 / 柬埔寨配偶結婚來臺：停留、依親居留、定居",
+      "2. 歸化我國國籍、放棄原國籍、初設戶籍申領臺灣身分證",
       "3. 外僑永久居留證申請",
       "4. 居留證延期、換發、變更登記（含離婚、喪偶後之變更）",
-      "5. 父母來台探親、子女來台依親居留及就學",
+      "5. 父母來臺探親、子女來臺依親居留及就學",
       "6. 非觀光旅遊之停留簽證代辦",
-      "7. 來台留學、遊學申請",
+      "7. 來臺留學、遊學申請",
       "8. 文件翻譯、驗證及各項移民諮詢",
     ],
   },
@@ -92,13 +101,13 @@ export const stats = [
 ];
 
 export const services = [
-  { title: "結婚來台・依親居留", sub: "Kết hôn・Menikah", body: "越南、印尼、柬埔寨配偶結婚來台，停留、依親居留到定居一路代辦。", image: "/sites/hungchang/img/residence.jpg" },
-  { title: "歸化・台灣身分證", sub: "Nhập quốc tịch・Naturalisasi", body: "歸化國籍、放棄原國籍證明、初設戶籍申領身分證。", image: "/sites/hungchang/img/naturalize.jpg" },
+  { title: "結婚來臺・依親居留", sub: "Kết hôn・Menikah", body: "越南、印尼、柬埔寨配偶結婚來臺，停留、依親居留到定居一路代辦。", image: "/sites/hungchang/img/residence.jpg" },
+  { title: "歸化・臺灣身分證", sub: "Nhập quốc tịch・Naturalisasi", body: "歸化國籍、放棄原國籍證明、初設戶籍申領身分證。", image: "/sites/hungchang/img/naturalize.jpg" },
   { title: "永久居留", sub: "Thẻ cư trú vĩnh viễn・APRC", body: "外僑永久居留證申請，條件評估與文件準備。", image: "/sites/hungchang/img/permanent.jpg" },
   { title: "居留證延期・變更", sub: "Gia hạn ARC・Perpanjang ARC", body: "居留證延期、換發、住址及婚姻狀況變更登記。", image: "/sites/hungchang/img/passport.jpg" },
-  { title: "父母探親・停留簽證", sub: "Thăm thân・Kunjungan keluarga", body: "父母來台探親、坐月子等非觀光旅遊停留簽證代辦。", image: "/sites/hungchang/img/visit.jpg" },
-  { title: "子女來台居留・就學", sub: "Con cái sang Đài・Anak ke Taiwan", body: "子女來台依親居留、入學及後續居留延期。", image: "/sites/hungchang/img/children.jpg" },
-  { title: "來台留遊學", sub: "Du học・Studi di Taiwan", body: "語言學校、大專院校申請與學生居留手續。", image: "/sites/hungchang/img/study.jpg" },
+  { title: "父母探親・停留簽證", sub: "Thăm thân・Kunjungan keluarga", body: "父母來臺探親、坐月子等非觀光旅遊停留簽證代辦。", image: "/sites/hungchang/img/visit.jpg" },
+  { title: "子女來臺居留・就學", sub: "Con cái sang Đài・Anak ke Taiwan", body: "子女來臺依親居留、入學及後續居留延期。", image: "/sites/hungchang/img/children.jpg" },
+  { title: "來臺留遊學", sub: "Du học・Studi di Taiwan", body: "語言學校、大專院校申請與學生居留手續。", image: "/sites/hungchang/img/study.jpg" },
   { title: "翻譯驗證・移民諮詢", sub: "Dịch thuật・Penerjemahan", body: "越文、印尼文文件翻譯驗證，各項移民法規諮詢。", image: "/sites/hungchang/img/consult.jpg" },
 ];
 
