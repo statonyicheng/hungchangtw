@@ -97,7 +97,7 @@ export const stats = [
   { value: "2001", label: "桃園創立" },
   { value: "25+", label: "年專業經驗" },
   { value: "C0094", label: "移民署註冊登記" },
-  { value: "3", label: "位移民專業人員" },
+  { value: "3 國", label: "越南・印尼・柬埔寨 專精" },
 ];
 
 export const services = [

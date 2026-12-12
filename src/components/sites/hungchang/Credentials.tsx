@@ -15,8 +15,11 @@ export function Process() {
         <h2 className="mt-3 font-roboto text-[30px] font-bold md:text-[38px]">辦理流程</h2>
         <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
           {process.map((p) => (
-            <li key={p.step} className="relative rounded-xl border border-white/15 bg-white/5 p-6 backdrop-blur-sm">
-              <p className="font-roboto text-4xl font-bold text-hc-yellow">{p.step}</p>
+            <li
+              key={p.step}
+              className="group relative rounded-xl border border-white/15 bg-white/5 p-6 backdrop-blur-sm transition-[transform,box-shadow,background-color,border-color] duration-300 ease-out hover:-translate-y-2 hover:border-hc-yellow/60 hover:bg-white/12 hover:shadow-[0_18px_40px_rgba(0,0,0,0.35)]"
+            >
+              <p className="font-roboto text-4xl font-bold text-hc-yellow transition-transform duration-300 ease-out group-hover:scale-110 origin-left">{p.step}</p>
               <h3 className="mt-3 font-roboto text-lg font-bold">{p.title}</h3>
               <p className="mt-2 font-quicksand text-sm leading-6 text-white/80">{p.body}</p>
             </li>
@@ -51,7 +54,7 @@ export function Credentials() {
           <button
             type="button"
             onClick={() => setZoom(registration)}
-            className="group relative overflow-hidden rounded-xl border-4 border-white bg-white text-left shadow-[0_10px_40px_rgba(16,40,90,0.12)]"
+            className="group relative self-start overflow-hidden rounded-xl border-4 border-white bg-white text-left shadow-[0_10px_40px_rgba(16,40,90,0.12)] lg:sticky lg:top-28"
           >
             <div className="relative aspect-[910/1286]">
               <Image src={registration.src} alt={registration.alt} fill sizes="340px" className="object-contain" />
@@ -105,13 +108,13 @@ export function Credentials() {
                       className="group relative mb-4 block w-full overflow-hidden rounded-lg border border-hc-blue/10 bg-[#f7f5ee]"
                       aria-label={`放大檢視 ${p.name} 的資格證明書`}
                     >
-                      <div className="relative mx-auto h-64 sm:h-auto" style={{ aspectRatio: `${p.cert.w} / ${p.cert.h}` }}>
+                      <div className="relative mx-auto aspect-[9/13] h-72 sm:h-auto sm:w-full">
                         <Image
                           src={p.cert.src}
                           alt={`${p.name} 移民專業人員資格證明書 第 ${p.certNo} 號（個資已遮蔽）`}
                           fill
                           sizes="(min-width: 640px) 240px, 90vw"
-                          className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                         />
                       </div>
                       <span className="absolute right-2 bottom-2 rounded-full bg-hc-navy/85 px-2.5 py-0.5 font-quicksand text-xs text-white">
