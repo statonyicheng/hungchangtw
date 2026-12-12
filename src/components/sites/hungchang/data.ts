@@ -123,7 +123,7 @@ export const process = [
 export const specialists = [
   { name: "葉爾燕", nameEn: "Charly Yeh", role: "負責人・董事", certNo: "0000059", issued: "民國 97 年 11 月 5 日", training: "民國 91 年 11 月 18 日至 12 月 8 日", cert: { src: "/sites/hungchang/img/cert-ye-eryan.jpg", w: 900, h: 1310 } },
   { name: "葉高沂", nameEn: "Kao-I Yeh", role: "公會會員代表", certNo: "0001232", issued: "民國 103 年 8 月 15 日", training: "民國 91 年 11 月 18 日至 12 月 8 日", cert: { src: "/sites/hungchang/img/cert-ye-kaoi.jpg", w: 900, h: 1350 } },
-  { name: "陳建凱", nameEn: "", role: "移民專業人員", certNo: "0000380", issued: "民國 97 年 11 月 24 日", training: "民國 97 年 9 月 7 日至 10 月 19 日", cert: { src: "/sites/hungchang/img/cert-chen-jiankai.jpg", w: 900, h: 1273 } },
+  { name: "陳建凱", nameEn: "Chien-Kai Chen", role: "移民專業人員", certNo: "0000380", issued: "民國 97 年 11 月 24 日", training: "民國 97 年 9 月 7 日至 10 月 19 日", cert: { src: "/sites/hungchang/img/cert-chen-jiankai.jpg", w: 900, h: 1273 } },
 ];
 
 export const registrationScope = [
