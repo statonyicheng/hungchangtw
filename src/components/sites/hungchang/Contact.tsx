@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { company, mapSrc, privacyNotice } from "./data";
+import { company, mapLink, mapSrc, privacyNotice } from "./data";
 import { SocialLinks } from "./Social";
+import { Nb } from "./Text";
 
 const fields = [
   { name: "name", label: "姓名 Họ tên / Nama", type: "text", required: true },
@@ -38,12 +39,12 @@ export function Contact() {
   const [status, setStatus] = useState<string | null>(null);
 
   const rows: [string, React.ReactNode][] = [
-    ["地址", company.address],
-    ["電話", <a key="t" href={company.telHref} className="text-hc-blue underline-offset-4 hover:underline">{company.tel}</a>],
-    ["傳真", company.fax],
-    ["E-mail", <a key="m" href={`mailto:${company.email}`} className="text-hc-blue underline-offset-4 hover:underline">{company.email}</a>],
+    ["地址", <Nb key="a">{company.address}</Nb>],
+    ["電話", <a key="t" href={company.telHref} className="whitespace-nowrap text-hc-blue underline-offset-4 hover:underline">{company.tel}</a>],
+    ["傳真", <span key="f" className="whitespace-nowrap">{company.fax}</span>],
+    ["E-mail", <a key="m" href={`mailto:${company.email}`} className="whitespace-nowrap text-hc-blue underline-offset-4 hover:underline">{company.email}</a>],
     ["WeChat", company.wechat],
-    ["負責人", company.chairman],
+    ["負責人", <Nb key="c">{company.chairman}</Nb>],
   ];
 
   return (
@@ -51,30 +52,46 @@ export function Contact() {
       <div className="mx-auto max-w-[1180px] px-6 md:px-7">
         <div className="text-center">
           <p className="font-roboto text-sm font-bold tracking-[0.25em] text-hc-brown">CONTACT・LIÊN HỆ・KONTAK</p>
-          <h2 className="mt-3 font-roboto text-[30px] font-bold text-hc-navy md:text-[38px]">{company.nameZh}</h2>
-          <p className="mt-1 font-roboto text-xs font-medium tracking-[0.15em] text-hc-navy/70 md:text-sm">{company.nameEn}</p>
+          <h2 className="mt-3 font-roboto text-[clamp(24px,7vw,38px)] font-bold text-hc-navy">
+            <span className="whitespace-nowrap">弘昌移民</span>
+            <span className="whitespace-nowrap">服務有限公司</span>
+          </h2>
+          <p className="mt-1 font-roboto text-xs font-medium tracking-[0.15em] text-hc-navy/70 md:text-sm">
+            <span className="whitespace-nowrap">HUNG CHANG TO IMMIGRATE</span> <span className="whitespace-nowrap">SERVICE CO., LTD.</span>
+          </p>
         </div>
         <hr className="mx-auto mt-6 w-24 border-t-4 border-hc-yellow" />
 
         <div className="mt-12 grid gap-8 md:grid-cols-2">
           <div className="flex flex-col rounded-xl bg-white p-6 shadow-[0_6px_24px_rgba(16,40,90,0.07)] md:p-8">
-            <dl className="space-y-3 font-quicksand text-base leading-7 text-[#222]">
+            <dl className="space-y-3 font-quicksand text-[15px] leading-7 text-[#222] sm:text-base">
               {rows.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[72px_1fr] gap-2">
+                <div key={k} className="grid grid-cols-[60px_1fr] gap-2 sm:grid-cols-[72px_1fr]">
                   <dt className="font-bold text-hc-brown">{k}</dt>
                   <dd>{v}</dd>
                 </div>
               ))}
             </dl>
-            <div className="mt-6 flex items-center justify-between gap-4">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <Flags />
-              <p className="font-quicksand text-sm text-[#555]">移民署註冊登記 {company.registration}</p>
+              <p className="font-quicksand text-sm whitespace-nowrap text-[#555]">移民署註冊登記 {company.registration}</p>
             </div>
             <div className="mt-6 border-t border-hc-blue/10 pt-5">
               <p className="font-quicksand text-sm font-bold text-hc-brown">加好友直接聊 Nhắn tin / Chat langsung</p>
               <SocialLinks withLabel className="mt-3 gap-5" />
             </div>
             <iframe title="弘昌移民服務有限公司地圖" src={mapSrc} loading="lazy" className="mt-6 h-[260px] w-full rounded-lg border-0" />
+            <a
+              href={mapLink}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex items-center justify-center gap-2 self-start rounded-full border-2 border-hc-blue px-5 py-2 font-quicksand text-sm font-bold whitespace-nowrap text-hc-blue transition-colors hover:bg-hc-blue hover:text-white"
+            >
+              <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
+                <path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" />
+              </svg>
+              Google 地圖導航
+            </a>
           </div>
 
           <form

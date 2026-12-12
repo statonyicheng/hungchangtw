@@ -8,7 +8,7 @@ import { Services } from "./Services";
 
 export function HungChangPage() {
   return (
-    <>
+    <div className="hc-site">
       <Header />
       <main>
         <Hero />
@@ -20,6 +20,6 @@ export function HungChangPage() {
       </main>
       <Footer />
       <FloatingButtons />
-    </>
+    </div>
   );
 }

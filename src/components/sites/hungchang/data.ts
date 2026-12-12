@@ -126,9 +126,9 @@ export const specialists = [
 ];
 
 export const registrationScope = [
-  "代辦居留、定居、永久居留或歸化業務",
-  "代辦非觀光旅遊之停留簽證業務",
-  "其他與移民有關之諮詢業務",
+  "代辦居留、定居、永久居留|或歸化業務",
+  "代辦非觀光旅遊之|停留簽證業務",
+  "其他與移民有關之|諮詢業務",
 ];
 
 export const privacyNotice = [
@@ -136,4 +136,6 @@ export const privacyNotice = [
   "2. 本公司非經 貴客戶書面同意或依法律規定，不得將上開個人資料提供予第三人。",
 ];
 
-export const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent("桃園市桃園區延平路49之1號")}&z=16&hl=zh-TW&output=embed`;
+// Google 商家檔案「弘昌移民服務有限公司」（客戶提供的分享連結）
+export const mapLink = "https://share.google/jswFcO4s3KfnSEOKl";
+export const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent("弘昌移民服務有限公司 桃園市桃園區延平路49之1號")}&z=17&hl=zh-TW&output=embed`;

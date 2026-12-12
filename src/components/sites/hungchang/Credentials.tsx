@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { company, process, registrationScope, specialists } from "./data";
+import { Phrases } from "./Text";
 
 export function Process() {
   return (
@@ -56,40 +57,59 @@ export function Credentials() {
           <div className="space-y-6">
             <div className="rounded-xl bg-white p-6 shadow-[0_6px_24px_rgba(16,40,90,0.07)] md:p-8">
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <h3 className="font-roboto text-xl font-bold text-hc-navy">內政部移民署 移民業務機構註冊登記證</h3>
+                <h3 className="font-roboto text-xl font-bold text-hc-navy">
+                  <span className="whitespace-nowrap">內政部移民署</span> <span className="whitespace-nowrap">移民業務機構註冊登記證</span>
+                </h3>
                 <span className="rounded bg-hc-yellow px-2 py-0.5 font-roboto text-sm font-bold text-hc-navy">第 {company.registration} 號</span>
               </div>
               <dl className="mt-5 grid gap-x-8 gap-y-2 font-quicksand text-[15px] leading-7 text-[#333] sm:grid-cols-2">
-                <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">負責人</dt><dd>董事 葉爾燕</dd></div>
-                <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">資本額</dt><dd>{company.capital}</dd></div>
-                <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">核准日期</dt><dd>{company.registrationDate}</dd></div>
-                <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">統一編號</dt><dd>{company.taxId}</dd></div>
+                <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">負責人</dt><dd className="whitespace-nowrap">董事 葉爾燕</dd></div>
+                <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">資本額</dt><dd className="whitespace-nowrap">{company.capital}</dd></div>
+                <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">核准日期</dt><dd className="whitespace-nowrap">{company.registrationDate}</dd></div>
+                <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">統一編號</dt><dd className="whitespace-nowrap">{company.taxId}</dd></div>
               </dl>
               <p className="mt-5 font-quicksand text-sm font-bold text-hc-brown">核准營業範圍</p>
               <ul className="mt-2 space-y-1 font-quicksand text-[15px] leading-7 text-[#333]">
                 {registrationScope.map((s, i) => (
-                  <li key={s}>（{["一", "二", "三"][i]}）{s}</li>
+                  <li key={s}>
+                    <Phrases>{`（${["一", "二", "三"][i]}）${s}`}</Phrases>
+                  </li>
                 ))}
               </ul>
               <p className="mt-5 border-t border-hc-blue/10 pt-4 font-quicksand text-sm text-[#555]">
-                中華民國移民商業同業公會 會員編號 C0094・承辦：外籍人士移入居留、來臺留遊學
+                <span className="whitespace-nowrap">中華民國移民商業同業公會</span>{" "}
+                <span className="whitespace-nowrap">會員編號 C0094</span>・
+                <span className="whitespace-nowrap">承辦：外籍人士移入居留、</span>
+                <span className="whitespace-nowrap">來臺留遊學</span>
               </p>
             </div>
 
             <div>
-              <h3 className="font-roboto text-lg font-bold text-hc-navy">移民署「移民專業人員資格證明書」持證人員</h3>
+              <h3 className="font-roboto text-lg font-bold text-hc-navy">
+                <span className="whitespace-nowrap">移民署「移民專業人員資格證明書」</span>
+                <span className="whitespace-nowrap">持證人員</span>
+              </h3>
               <ul className="mt-4 grid gap-4 sm:grid-cols-3">
                 {specialists.map((p) => (
-                  <li key={p.certNo} className="rounded-xl border-t-4 border-hc-yellow bg-white p-5 shadow-[0_6px_24px_rgba(16,40,90,0.07)]">
+                  <li key={p.certNo} className="rounded-xl border-t-4 border-hc-yellow bg-white p-5 shadow-[0_6px_24px_rgba(16,40,90,0.07)] lg:p-4 xl:p-5">
                     <p className="font-quicksand text-xs font-bold text-hc-brown">{p.role}</p>
                     <p className="mt-1 font-roboto text-xl font-bold text-hc-navy">
-                      {p.name}
-                      {p.nameEn && <span className="ml-2 text-sm font-medium text-[#666]">{p.nameEn}</span>}
+                      <span className="whitespace-nowrap">{p.name}</span>
+                      {p.nameEn && <span className="block text-sm font-medium whitespace-nowrap text-[#666]">{p.nameEn}</span>}
                     </p>
-                    <dl className="mt-3 space-y-1 font-quicksand text-sm leading-6 text-[#444]">
-                      <div><dt className="inline font-bold">證書編號：</dt><dd className="inline">{p.certNo} 號</dd></div>
-                      <div><dt className="inline font-bold">發證日期：</dt><dd className="inline">{p.issued}</dd></div>
-                      <div><dt className="inline font-bold">訓練：</dt><dd className="inline">40 小時課程經測驗合格</dd></div>
+                    <dl className="mt-3 space-y-2 font-quicksand text-sm leading-6 text-[#444]">
+                      <div>
+                        <dt className="text-xs font-bold text-hc-blue">證書編號</dt>
+                        <dd className="whitespace-nowrap">{p.certNo} 號</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-bold text-hc-blue">發證日期</dt>
+                        <dd className="whitespace-nowrap">{p.issued}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs font-bold text-hc-blue">訓練</dt>
+                        <dd><span className="whitespace-nowrap">40 小時課程</span><span className="whitespace-nowrap">經測驗合格</span></dd>
+                      </div>
                     </dl>
                   </li>
                 ))}

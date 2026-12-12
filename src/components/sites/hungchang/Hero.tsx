@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { company, heroSlides } from "./data";
+import { heroSlides } from "./data";
 
 const SLIDE_MS = 7000;
 
@@ -54,15 +54,23 @@ export function Hero() {
         <p className="font-roboto text-sm font-medium tracking-[0.3em] text-hc-yellow md:text-base">
           VIỆT NAM ・ INDONESIA ・ CAMBODIA
         </p>
-        <h1 className="mt-4 font-roboto text-[38px] leading-tight font-bold tracking-[0.08em] md:text-[64px]">{company.nameZh}</h1>
-        <p className="mt-2 font-roboto text-xs font-medium tracking-[0.18em] text-white/80 md:text-base">{company.nameEn}</p>
+        <h1 className="mt-4 font-roboto text-[clamp(28px,7.6vw,64px)] leading-tight font-bold tracking-[0.08em]">
+          <span className="whitespace-nowrap">弘昌移民</span>
+          <span className="whitespace-nowrap">服務有限公司</span>
+        </h1>
+        <p className="mt-2 font-roboto text-[clamp(9px,2.6vw,16px)] font-medium tracking-[0.12em] text-white/80 md:tracking-[0.18em]">
+          <span className="whitespace-nowrap">HUNG CHANG TO IMMIGRATE</span> <span className="whitespace-nowrap">SERVICE CO., LTD.</span>
+        </p>
         <p className="mt-8 max-w-[620px] font-quicksand text-lg leading-8 font-bold md:text-2xl md:leading-10">
-          越南・印尼・柬埔寨 來臺居留、定居、歸化
+          <span className="whitespace-nowrap">越南・印尼・柬埔寨</span>{" "}
+          <span className="whitespace-nowrap">來臺居留、定居、歸化</span>
           <br />
-          移民署註冊登記 C0094 合法專業代辦
+          <span className="whitespace-nowrap">移民署註冊登記 C0094</span>{" "}
+          <span className="whitespace-nowrap">合法專業代辦</span>
         </p>
         <p className="mt-4 font-quicksand text-sm text-white/85 md:text-base">
-          Xin chào・Selamat datang・សូមស្វាគមន៍ — 歡迎來到弘昌
+          <span className="whitespace-nowrap">Xin chào・Selamat datang・សូមស្វាគមន៍</span>{" "}
+          <span className="whitespace-nowrap">— 歡迎來到弘昌</span>
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
           <a

@@ -4,6 +4,21 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* 弘昌網站：中文斷行規則（避免最後一行只剩一兩個字、標點落在行首） */
+@layer base {
+  .hc-site {
+    line-break: strict;
+    overflow-wrap: break-word;
+  }
+  /* text-wrap-style only: keeps white-space: nowrap working on protected phrases */
+  .hc-site :is(h1, h2, h3, h4) {
+    text-wrap-style: balance;
+  }
+  .hc-site :is(p, li, dd, address, label) {
+    text-wrap-style: pretty;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { company, socials } from "./data";
 import { SocialIcon, SocialLinks } from "./Social";
+import { Nb } from "./Text";
 
 export function Footer() {
   return (
@@ -19,11 +20,15 @@ export function Footer() {
           </div>
         </div>
         <div className="font-quicksand text-sm leading-6 md:text-right">
-          <p>{company.address}</p>
+          <p><Nb>{company.address}</Nb></p>
           <p>
-            TEL {company.tel}・FAX {company.fax}
+            <span className="whitespace-nowrap">TEL {company.tel}</span>・<span className="whitespace-nowrap">FAX {company.fax}</span>
           </p>
-          <p>內政部移民署 移民業務機構註冊登記證第 {company.registration} 號・統一編號 {company.taxId}</p>
+          <p>
+            <span className="whitespace-nowrap">內政部移民署</span>{" "}
+            <span className="whitespace-nowrap">移民業務機構註冊登記證第 {company.registration} 號</span>・
+            <span className="whitespace-nowrap">統一編號 {company.taxId}</span>
+          </p>
         </div>
       </div>
       <p className="border-t border-white/10 py-4 text-center font-quicksand text-xs text-white/45">

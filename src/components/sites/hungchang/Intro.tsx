@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { company, intro, langLabels, stats, type Lang } from "./data";
+import { Nb, Phrases } from "./Text";
 
 export function Intro() {
   const [lang, setLang] = useState<Lang>("zh");
@@ -11,21 +12,20 @@ export function Intro() {
 
   return (
     <section id="about" className="relative isolate scroll-mt-24 overflow-hidden bg-hc-cream">
-      <div className="mx-auto grid max-w-[1180px] gap-12 px-6 pt-20 pb-16 md:grid-cols-[1fr_1.15fr] md:gap-14 md:px-7">
+      <div className="mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1fr)] gap-12 px-6 pt-20 pb-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-14 md:px-7">
         <div>
           <p className="font-roboto text-sm font-bold tracking-[0.25em] text-hc-brown">ABOUT HUNG CHANG</p>
-          <h2 className="mt-3 font-roboto text-[30px] leading-tight font-bold text-hc-navy md:text-[38px]">
-            立足桃園 25 年
+          <h2 className="mt-3 font-roboto text-[28px] leading-tight font-bold text-hc-navy sm:text-[30px] md:text-[38px]">
+            <span className="whitespace-nowrap">立足桃園 25 年</span>
             <br />
-            陪新住民家庭走過每一步
+            <span className="whitespace-nowrap">陪新住民家庭</span>
+            <span className="whitespace-nowrap">走過每一步</span>
           </h2>
           <p className="mt-6 font-quicksand text-base leading-8 text-[#333]">
-            弘昌移民服務有限公司於{company.founded}在桃園成立，為內政部移民署核准註冊之合法移民業務機構
-            （註冊登記證第 {company.registration} 號），並為中華民國移民商業同業公會會員。
+            <Nb>{`弘昌移民服務有限公司於${company.founded}在桃園成立，為內政部移民署核准註冊之合法移民業務機構（註冊登記證第 ${company.registration} 號），並為中華民國移民商業同業公會會員。`}</Nb>
           </p>
           <p className="mt-4 font-quicksand text-base leading-8 text-[#333]">
-            我們專精越南、印尼、柬埔寨三國來臺手續，從結婚來臺、依親居留、永久居留到歸化定居，
-            由領有移民署「移民專業人員資格證明書」的同仁親自辦理，合法、透明、可追蹤。
+            我們專精越南、印尼、柬埔寨三國來臺手續，從結婚來臺、依親居留、永久居留到歸化定居，由領有移民署「移民專業人員資格證明書」的同仁親自辦理，合法、透明、可追蹤。
           </p>
           <div className="relative mt-8 grid grid-cols-2 gap-3">
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
@@ -61,7 +61,7 @@ export function Intro() {
           <ul className="mt-5 space-y-2.5 font-quicksand text-[15px] leading-7 text-[#222] md:text-base" lang={lang === "zh" ? "zh-Hant" : lang}>
             {block.lines.map((line) => (
               <li key={line} className="border-b border-dashed border-hc-blue/15 pb-2.5 last:border-0">
-                {line}
+                {lang === "zh" ? <Phrases>{line}</Phrases> : line}
               </li>
             ))}
           </ul>

@@ -23,19 +23,21 @@ export function Header() {
         <div className="mx-auto flex h-20 max-w-[1180px] items-center justify-between px-5 md:px-7">
           <a href="#top" className="flex items-center gap-3">
             <Image src="/sites/hungchang/brand/logo.png" alt="弘昌 HUNG CHANG" width={120} height={120} preload className="size-14" />
-            <span className="leading-tight">
-              <span className="block font-roboto text-lg font-bold tracking-wider text-hc-navy md:text-xl">{company.nameZh}</span>
-              <span className="block font-roboto text-[10px] font-medium tracking-[0.12em] text-hc-brown md:text-[11px]">
+            <span className="min-w-0 leading-tight">
+              <span className="block font-roboto text-[clamp(15px,4.6vw,20px)] font-bold tracking-wider whitespace-nowrap text-hc-navy">
+                {company.nameZh}
+              </span>
+              <span className="block font-roboto text-[clamp(7px,2.2vw,11px)] font-medium tracking-[0.08em] whitespace-nowrap text-hc-brown md:tracking-[0.12em]">
                 {company.nameEn}
               </span>
             </span>
           </a>
 
           <nav className="hidden lg:block">
-            <ul className="flex items-center gap-6">
+            <ul className="flex items-center gap-4 xl:gap-6">
               {navItems.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} className="font-quicksand text-[15px] font-medium text-[#222] transition-colors hover:text-hc-blue">
+                  <a href={item.href} className="font-quicksand text-[15px] font-medium whitespace-nowrap text-[#222] transition-colors hover:text-hc-blue">
                     {item.label}
                   </a>
                 </li>
@@ -43,7 +45,7 @@ export function Header() {
               <li>
                 <a
                   href={company.telHref}
-                  className="rounded-full bg-hc-blue px-4 py-2 font-roboto text-sm font-bold text-white transition-colors hover:bg-hc-navy"
+                  className="rounded-full bg-hc-blue px-4 py-2 font-roboto text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-hc-navy"
                 >
                   {company.tel}
                 </a>
