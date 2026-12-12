@@ -28,7 +28,7 @@ export type SocialKey = "line" | "whatsapp" | "tiktok";
 export const socials: { key: SocialKey; label: string; href: string }[] = [
   { key: "line", label: "LINE", href: "" },
   { key: "whatsapp", label: "WhatsApp", href: "" },
-  { key: "tiktok", label: "TikTok", href: "" },
+  { key: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@presidentyeh" },
 ];
 
 export const navItems = [
