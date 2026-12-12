@@ -1,0 +1,150 @@
+"use client";
+
+import { useState } from "react";
+import { company, mapSrc, privacyNotice } from "./data";
+
+const fields = [
+  { name: "name", label: "姓名 Họ tên / Nama", type: "text", required: true },
+  { name: "phone", label: "電話 Điện thoại / Telepon", type: "tel", required: true },
+  { name: "email", label: "電子信箱 Email", type: "email", required: false },
+];
+
+const inputClass =
+  "w-full rounded-md border border-hc-blue/20 bg-white px-3 py-2 font-quicksand text-base text-black focus:border-hc-blue focus:outline-none";
+
+function Flags() {
+  return (
+    <div className="flex items-center gap-3" aria-label="越南、印尼、柬埔寨">
+      <svg viewBox="0 0 30 20" className="h-6 w-9 rounded-sm shadow" aria-label="越南">
+        <rect width="30" height="20" fill="#da251d" />
+        <path fill="#ff0" d="M15 4l1.47 4.53h4.76l-3.85 2.8 1.47 4.52L15 13.06l-3.85 2.8 1.47-4.53-3.85-2.8h4.76z" />
+      </svg>
+      <svg viewBox="0 0 30 20" className="h-6 w-9 rounded-sm shadow" aria-label="印尼">
+        <rect width="30" height="10" fill="#ce1126" />
+        <rect y="10" width="30" height="10" fill="#fff" />
+      </svg>
+      <svg viewBox="0 0 30 20" className="h-6 w-9 rounded-sm shadow" aria-label="柬埔寨">
+        <rect width="30" height="20" fill="#032ea1" />
+        <rect y="5" width="30" height="10" fill="#e00025" />
+        <path fill="#fff" d="M9 13.5h12v-1h-1v-2h-1v-1.5h-1V7.5h-1V6h-1V5h-1v1h-1v1.5h-1V9h-1v1.5h-1v2H9z" />
+      </svg>
+    </div>
+  );
+}
+
+export function Contact() {
+  const [showNotice, setShowNotice] = useState(false);
+  const [status, setStatus] = useState<string | null>(null);
+
+  const rows: [string, React.ReactNode][] = [
+    ["地址", company.address],
+    ["電話", <a key="t" href={company.telHref} className="text-hc-blue underline-offset-4 hover:underline">{company.tel}</a>],
+    ["傳真", company.fax],
+    ["E-mail", <a key="m" href={`mailto:${company.email}`} className="text-hc-blue underline-offset-4 hover:underline">{company.email}</a>],
+    ["WeChat", company.wechat],
+    ["負責人", company.chairman],
+  ];
+
+  return (
+    <section id="contact" className="scroll-mt-24 bg-[#f4f6fb] py-20">
+      <div className="mx-auto max-w-[1180px] px-6 md:px-7">
+        <div className="text-center">
+          <p className="font-roboto text-sm font-bold tracking-[0.25em] text-hc-brown">CONTACT・LIÊN HỆ・KONTAK</p>
+          <h2 className="mt-3 font-roboto text-[30px] font-bold text-hc-navy md:text-[38px]">{company.nameZh}</h2>
+          <p className="mt-1 font-roboto text-xs font-medium tracking-[0.15em] text-hc-navy/70 md:text-sm">{company.nameEn}</p>
+        </div>
+        <hr className="mx-auto mt-6 w-24 border-t-4 border-hc-yellow" />
+
+        <div className="mt-12 grid gap-8 md:grid-cols-2">
+          <div className="flex flex-col rounded-xl bg-white p-6 shadow-[0_6px_24px_rgba(16,40,90,0.07)] md:p-8">
+            <dl className="space-y-3 font-quicksand text-base leading-7 text-[#222]">
+              {rows.map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[72px_1fr] gap-2">
+                  <dt className="font-bold text-hc-brown">{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-6 flex items-center justify-between gap-4">
+              <Flags />
+              <p className="font-quicksand text-sm text-[#555]">移民署註冊登記 {company.registration}</p>
+            </div>
+            <iframe title="弘昌移民服務有限公司地圖" src={mapSrc} loading="lazy" className="mt-6 h-[260px] w-full rounded-lg border-0" />
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              setStatus("此為預覽版，表單尚未連接寄送服務，請直接來電 (03) 361-9923。");
+            }}
+            className="flex flex-col rounded-xl bg-white p-6 shadow-[0_6px_24px_rgba(16,40,90,0.07)] md:p-8"
+          >
+            <h3 className="font-roboto text-xl font-bold text-hc-navy">線上諮詢 Tư vấn trực tuyến</h3>
+            <p className="mt-1 font-quicksand text-sm text-[#555]">留下聯絡方式，專人將以中文、越文或印尼文回覆您。</p>
+            <div className="mt-6 space-y-4">
+              {fields.map((f) => (
+                <label key={f.name} className="block font-quicksand text-[15px] text-[#222]">
+                  {f.required && <span className="mr-0.5 text-[#dc3545]">*</span>}
+                  {f.label}
+                  <input name={f.name} type={f.type} required={f.required} className={`${inputClass} mt-1 block`} />
+                </label>
+              ))}
+              <label className="block font-quicksand text-[15px] text-[#222]">
+                國籍 Quốc tịch / Kewarganegaraan
+                <select name="country" className={`${inputClass} mt-1 block`} defaultValue="">
+                  <option value="" disabled>請選擇</option>
+                  <option>越南 Việt Nam</option>
+                  <option>印尼 Indonesia</option>
+                  <option>柬埔寨 Cambodia</option>
+                  <option>台灣 Taiwan</option>
+                  <option>其他 Other</option>
+                </select>
+              </label>
+              <label className="block font-quicksand text-[15px] text-[#222]">
+                諮詢內容 Nội dung / Pesan
+                <textarea name="message" rows={4} className={`${inputClass} mt-1 block resize-y`} />
+              </label>
+            </div>
+
+            <div className="mt-auto pt-6">
+              <div className="flex justify-end">
+                <button type="button" onClick={() => setShowNotice(true)} className="font-quicksand text-sm text-hc-blue underline underline-offset-4">
+                  個資聲明
+                </button>
+              </div>
+              <button
+                type="submit"
+                className="mt-3 h-12 w-full rounded-full bg-hc-blue font-quicksand text-base font-bold tracking-wide text-white transition-colors hover:bg-hc-navy"
+              >
+                同意個資聲明並送出
+              </button>
+              {status && <p className="mt-3 font-quicksand text-sm text-hc-brown">{status}</p>}
+            </div>
+          </form>
+        </div>
+      </div>
+
+      {showNotice && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="個資聲明"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          onClick={() => setShowNotice(false)}
+        >
+          <div className="w-full max-w-md rounded-xl bg-white p-6 font-quicksand" onClick={(e) => e.stopPropagation()}>
+            <h3 className="text-lg font-bold text-hc-navy">個資聲明</h3>
+            <div className="mt-3 space-y-2 text-sm leading-6">
+              {privacyNotice.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+            <button type="button" onClick={() => setShowNotice(false)} className="mt-5 h-10 w-full rounded-full bg-hc-blue text-sm font-bold text-white">
+              關閉
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

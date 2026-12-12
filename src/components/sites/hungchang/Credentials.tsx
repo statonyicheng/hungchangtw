@@ -1,0 +1,117 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { company, process, registrationScope, specialists } from "./data";
+
+export function Process() {
+  return (
+    <section id="process" className="relative isolate scroll-mt-24 overflow-hidden py-20 text-white">
+      <Image src="/sites/hungchang/img/lanterns.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover" />
+      <div className="absolute inset-0 -z-10 bg-hc-navy/88" />
+      <div className="mx-auto max-w-[1180px] px-6 md:px-7">
+        <p className="font-roboto text-sm font-bold tracking-[0.25em] text-hc-yellow">HOW WE WORK</p>
+        <h2 className="mt-3 font-roboto text-[30px] font-bold md:text-[38px]">辦理流程</h2>
+        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+          {process.map((p) => (
+            <li key={p.step} className="relative rounded-xl border border-white/15 bg-white/5 p-6 backdrop-blur-sm">
+              <p className="font-roboto text-4xl font-bold text-hc-yellow">{p.step}</p>
+              <h3 className="mt-3 font-roboto text-lg font-bold">{p.title}</h3>
+              <p className="mt-2 font-quicksand text-sm leading-6 text-white/80">{p.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function Credentials() {
+  const [zoom, setZoom] = useState(false);
+
+  return (
+    <section id="credentials" className="scroll-mt-24 bg-hc-cream py-20">
+      <div className="mx-auto max-w-[1180px] px-6 md:px-7">
+        <p className="font-roboto text-sm font-bold tracking-[0.25em] text-hc-brown">LICENSED & CERTIFIED</p>
+        <h2 className="mt-3 font-roboto text-[30px] font-bold text-hc-navy md:text-[38px]">合法資格</h2>
+        <p className="mt-4 max-w-[720px] font-quicksand text-base leading-8 text-[#333]">
+          依「入出國及移民法」及「移民業務機構及其從業人員輔導管理辦法」，經營移民業務須向移民署申請註冊登記，
+          並置有領證之移民專業人員。委託前，請認明合法立案機構。
+        </p>
+
+        <div className="mt-10 grid gap-8 lg:grid-cols-[340px_1fr]">
+          <button
+            type="button"
+            onClick={() => setZoom(true)}
+            className="group relative overflow-hidden rounded-xl border-4 border-white bg-white text-left shadow-[0_10px_40px_rgba(16,40,90,0.12)]"
+          >
+            <div className="relative aspect-[910/1286]">
+              <Image src="/sites/hungchang/img/registration.jpg" alt="內政部移民署 移民業務機構註冊登記證 第 C0094 號" fill sizes="340px" className="object-contain" />
+            </div>
+            <span className="absolute right-3 bottom-3 rounded-full bg-hc-navy/85 px-3 py-1 font-quicksand text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
+              點擊放大
+            </span>
+          </button>
+
+          <div className="space-y-6">
+            <div className="rounded-xl bg-white p-6 shadow-[0_6px_24px_rgba(16,40,90,0.07)] md:p-8">
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h3 className="font-roboto text-xl font-bold text-hc-navy">內政部移民署 移民業務機構註冊登記證</h3>
+                <span className="rounded bg-hc-yellow px-2 py-0.5 font-roboto text-sm font-bold text-hc-navy">第 {company.registration} 號</span>
+              </div>
+              <dl className="mt-5 grid gap-x-8 gap-y-2 font-quicksand text-[15px] leading-7 text-[#333] sm:grid-cols-2">
+                <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">負責人</dt><dd>董事 葉爾燕</dd></div>
+                <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">資本額</dt><dd>{company.capital}</dd></div>
+                <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">核准日期</dt><dd>{company.registrationDate}</dd></div>
+                <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">統一編號</dt><dd>{company.taxId}</dd></div>
+              </dl>
+              <p className="mt-5 font-quicksand text-sm font-bold text-hc-brown">核准營業範圍</p>
+              <ul className="mt-2 space-y-1 font-quicksand text-[15px] leading-7 text-[#333]">
+                {registrationScope.map((s, i) => (
+                  <li key={s}>（{["一", "二", "三"][i]}）{s}</li>
+                ))}
+              </ul>
+              <p className="mt-5 border-t border-hc-blue/10 pt-4 font-quicksand text-sm text-[#555]">
+                中華民國移民商業同業公會 會員編號 C0094・承辦：外籍人士移入居留、來臺留遊學
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-roboto text-lg font-bold text-hc-navy">移民署「移民專業人員資格證明書」持證人員</h3>
+              <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+                {specialists.map((p) => (
+                  <li key={p.certNo} className="rounded-xl border-t-4 border-hc-yellow bg-white p-5 shadow-[0_6px_24px_rgba(16,40,90,0.07)]">
+                    <p className="font-quicksand text-xs font-bold text-hc-brown">{p.role}</p>
+                    <p className="mt-1 font-roboto text-xl font-bold text-hc-navy">
+                      {p.name}
+                      {p.nameEn && <span className="ml-2 text-sm font-medium text-[#666]">{p.nameEn}</span>}
+                    </p>
+                    <dl className="mt-3 space-y-1 font-quicksand text-sm leading-6 text-[#444]">
+                      <div><dt className="inline font-bold">證書編號：</dt><dd className="inline">{p.certNo} 號</dd></div>
+                      <div><dt className="inline font-bold">發證日期：</dt><dd className="inline">{p.issued}</dd></div>
+                      <div><dt className="inline font-bold">訓練：</dt><dd className="inline">40 小時課程經測驗合格</dd></div>
+                    </dl>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {zoom && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="註冊登記證"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          onClick={() => setZoom(false)}
+        >
+          <div className="relative h-[90vh] w-full max-w-[640px]">
+            <Image src="/sites/hungchang/img/registration.jpg" alt="移民業務機構註冊登記證 C0094" fill sizes="640px" className="object-contain" />
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
