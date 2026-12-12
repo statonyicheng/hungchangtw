@@ -4,27 +4,61 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { heroSlides } from "./data";
 
-// Each clip plays once, then the next slide starts (no looping, so no scene repeats).
-// Fallback timer only matters if a browser blocks autoplay.
-const FALLBACK_MS = 9500;
+// Each clip plays once (no looping, so no scene repeats).
+// PRIME_S before the end, the next clip starts playing hidden so it is already decoding
+// smoothly; FADE_S before the end it fades in ON TOP while the outgoing clip stays fully
+// visible underneath (no dark dip mid-fade). Fallback timer only matters if autoplay is blocked.
+const FADE_S = 1.8;
+const PRIME_S = FADE_S + 0.5;
+// Every scene gets the same length (the Bali clip is 7.2 s), so the rhythm stays even.
+const CLIP_S = 7.2;
+const FALLBACK_MS = 12000;
+const n = heroSlides.length;
 
 export function Hero() {
   const [active, setActive] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
-  const next = () => setActive((i) => (i + 1) % heroSlides.length);
+  const advancing = useRef(false);
+  const primed = useRef(false);
+
+  const goTo = (i: number) => {
+    if (i === active) return;
+    setPrev(active);
+    setActive(i);
+  };
+  const next = () => {
+    if (advancing.current) return;
+    advancing.current = true;
+    goTo((active + 1) % n);
+  };
+
+  const prime = (i: number) => {
+    const v = videos.current[i];
+    if (!v) return;
+    v.currentTime = 0;
+    v.play().catch(() => {});
+  };
 
   useEffect(() => {
-    videos.current.forEach((v, i) => {
-      if (!v) return;
-      if (i === active) {
-        v.currentTime = 0;
-        v.play().catch(() => {});
-      } else {
-        v.pause();
-      }
-    });
-    const t = setTimeout(next, FALLBACK_MS);
-    return () => clearTimeout(t);
+    advancing.current = false;
+    primed.current = false;
+    const v = videos.current[active];
+    if (v && (v.paused || v.ended)) prime(active);
+    // Once the new clip fully covers the old one, stop and hide the old one.
+    const done = setTimeout(() => {
+      setPrev(null);
+      videos.current.forEach((o, i) => {
+        if (o && i !== active) o.pause();
+      });
+    }, FADE_S * 1000 + 150);
+    const fallback = setTimeout(next, FALLBACK_MS);
+    return () => {
+      clearTimeout(done);
+      clearTimeout(fallback);
+    };
+    // `next` is recreated each render; this effect re-runs on every `active` change, so it never goes stale.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active]);
 
   return (
@@ -39,20 +73,35 @@ export function Hero() {
           poster={s.poster}
           muted
           playsInline
+          onTimeUpdate={(e) => {
+            if (i !== active) return;
+            const el = e.currentTarget;
+            if (!el.duration) return;
+            const left = Math.min(el.duration, CLIP_S) - el.currentTime;
+            if (left < PRIME_S && !primed.current) {
+              primed.current = true;
+              prime((active + 1) % n);
+            }
+            if (left < FADE_S) next();
+          }}
           onEnded={() => {
             if (i === active) next();
           }}
-          preload={i === 0 ? "auto" : "metadata"}
+          preload="auto"
           autoPlay={i === 0}
           className={cn(
-            "absolute inset-0 size-full object-cover transition-opacity duration-1000",
-            i === active ? "opacity-100" : "opacity-0",
+            "absolute inset-0 size-full object-cover",
+            i === active
+              ? "z-[2] opacity-100 transition-opacity duration-[1800ms] ease-[cubic-bezier(0.45,0,0.2,1)]"
+              : i === prev
+                ? "z-[1] opacity-100"
+                : "z-0 opacity-0",
           )}
         />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-b from-hc-navy/55 via-hc-navy/35 to-hc-navy/80" />
+      <div className="absolute inset-0 z-[3] bg-gradient-to-b from-hc-navy/55 via-hc-navy/35 to-hc-navy/80" />
 
-      <div className="relative mx-auto flex h-full max-w-[1180px] flex-col justify-center px-6 text-white md:px-7">
+      <div className="relative z-[4] mx-auto flex h-full max-w-[1180px] flex-col justify-center px-6 text-white md:px-7">
         <p className="font-roboto text-sm font-medium tracking-[0.3em] text-hc-yellow md:text-base">
           VIỆT NAM ・ INDONESIA ・ CAMBODIA
         </p>
@@ -90,16 +139,29 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-6">
+      <div className="absolute inset-x-0 bottom-6 z-[4]">
         <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-6 md:px-7">
-          <p className="font-quicksand text-sm text-white/90 md:text-base">{heroSlides[active].label}</p>
+          <p className="grid font-quicksand text-sm text-white/90 md:text-base" aria-live="polite">
+            {heroSlides.map((s, i) => (
+              <span
+                key={s.label}
+                aria-hidden={i !== active}
+                className={cn(
+                  "col-start-1 row-start-1 transition-[opacity,transform] duration-1000 ease-out",
+                  i === active ? "translate-y-0 opacity-100 delay-500" : "translate-y-1 opacity-0",
+                )}
+              >
+                {s.label}
+              </span>
+            ))}
+          </p>
           <div className="flex gap-2">
             {heroSlides.map((s, i) => (
               <button
                 key={s.label}
                 type="button"
                 aria-label={s.label}
-                onClick={() => setActive(i)}
+                onClick={() => goTo(i)}
                 className={cn("h-1.5 rounded-full transition-all", i === active ? "w-10 bg-hc-yellow" : "w-5 bg-white/50")}
               />
             ))}
