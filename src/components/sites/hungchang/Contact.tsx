@@ -80,7 +80,18 @@ export function Contact() {
               <p className="font-quicksand text-sm font-bold text-hc-brown">加好友直接聊 Nhắn tin / Chat langsung</p>
               <SocialLinks withLabel className="mt-3 gap-5" />
             </div>
-            <iframe title="弘昌移民服務有限公司地圖" src={mapSrc} loading="lazy" className="mt-6 h-[260px] w-full rounded-lg border-0" />
+            <div className="relative mt-6">
+              <iframe title="弘昌移民服務有限公司地圖" src={mapSrc} loading="lazy" className="block h-[260px] w-full rounded-lg border-0" />
+              {/* Covers Google's own「在 Google 地圖中開啟」button so it opens the business profile link instead. */}
+              <a
+                href={mapLink}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="在 Google 地圖中開啟弘昌移民服務有限公司"
+                title="在 Google 地圖中開啟"
+                className="absolute top-0 left-0 h-[72px] w-[300px] max-w-full rounded-tl-lg"
+              />
+            </div>
             <a
               href={mapLink}
               target="_blank"
