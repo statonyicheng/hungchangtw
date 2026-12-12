@@ -4,16 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { heroSlides } from "./data";
 
-const SLIDE_MS = 7000;
+// Each clip plays once, then the next slide starts (no looping, so no scene repeats).
+// Fallback timer only matters if a browser blocks autoplay.
+const FALLBACK_MS = 9500;
 
 export function Hero() {
   const [active, setActive] = useState(0);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
-
-  useEffect(() => {
-    const t = setInterval(() => setActive((i) => (i + 1) % heroSlides.length), SLIDE_MS);
-    return () => clearInterval(t);
-  }, []);
+  const next = () => setActive((i) => (i + 1) % heroSlides.length);
 
   useEffect(() => {
     videos.current.forEach((v, i) => {
@@ -25,6 +23,8 @@ export function Hero() {
         v.pause();
       }
     });
+    const t = setTimeout(next, FALLBACK_MS);
+    return () => clearTimeout(t);
   }, [active]);
 
   return (
@@ -38,8 +38,10 @@ export function Hero() {
           src={s.video}
           poster={s.poster}
           muted
-          loop
           playsInline
+          onEnded={() => {
+            if (i === active) next();
+          }}
           preload={i === 0 ? "auto" : "metadata"}
           autoPlay={i === 0}
           className={cn(
