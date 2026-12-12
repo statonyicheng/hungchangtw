@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 弘昌官網（hungchangtw.com）線上諮詢表單後端
  * 綁定試算表：弘昌官網線上諮詢紀錄（yicheng.zeng@staton.com.tw 的雲端硬碟）
  *
@@ -8,7 +8,7 @@
  * TEST_MODE = false → 寄給三個正式收件人
  * 改完後要「部署 → 管理部署作業 → 編輯 → 版本：新版本 → 部署」才會生效（網址不變）。
  */
-const TEST_MODE = true;
+const TEST_MODE = false;
 const TEST_RECIPIENTS = ['yicheng.zeng@staton.com.tw'];
 const LIVE_RECIPIENTS = ['dixonyeh@gmail.com', 'yicheng.zeng@staton.com.tw', 'dixon@hanqiaotw.com'];
 const SHEET_NAME = ''; // 空白 = 第一個工作表
