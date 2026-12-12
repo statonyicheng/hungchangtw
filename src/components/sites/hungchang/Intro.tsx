@@ -5,6 +5,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { company, intro, langLabels, stats, type Lang } from "./data";
 import { Nb, Phrases } from "./Text";
+import { CountUp } from "./CountUp";
 
 export function Intro() {
   const [lang, setLang] = useState<Lang>("zh");
@@ -70,9 +71,11 @@ export function Intro() {
 
       <div className="bg-hc-blue">
         <ul className="mx-auto grid max-w-[1180px] grid-cols-2 px-6 md:grid-cols-4 md:px-7">
-          {stats.map((s) => (
+          {stats.map((s, i) => (
             <li key={s.label} className="py-8 text-center text-white">
-              <p className="font-roboto text-3xl font-bold text-hc-yellow md:text-4xl">{s.value}</p>
+              <p className="font-roboto text-3xl font-bold text-hc-yellow md:text-4xl">
+                <CountUp value={s.value} delay={i * 120} />
+              </p>
               <p className="mt-1 font-quicksand text-sm md:text-base">{s.label}</p>
             </li>
           ))}
