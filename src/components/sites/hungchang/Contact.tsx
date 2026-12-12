@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { company, formCc, formEndpoint, mapLink, mapSrc, privacyNotice } from "./data";
+import { company, formEndpoint, mapLink, mapSrc, privacyNotice } from "./data";
 import { SocialLinks } from "./Social";
 import { Nb } from "./Text";
 
@@ -44,31 +44,27 @@ export function Contact() {
     const form = e.currentTarget;
     const fd = new FormData(form);
     if (fd.get("_honey")) return; // bot
-    const name = String(fd.get("name") || "").trim();
-    const email = String(fd.get("email") || "").trim();
-    const payload: Record<string, string> = {
-      姓名: name,
-      電話: String(fd.get("phone") || "").trim(),
-      Email: email || "（未填）",
-      國籍: String(fd.get("country") || "（未選）"),
-      諮詢內容: String(fd.get("message") || "").trim() || "（未填）",
-      _subject: `弘昌官網線上諮詢：${name}`,
-      _template: "table",
-      _captcha: "false",
+    const payload = {
+      name: String(fd.get("name") || "").trim(),
+      phone: String(fd.get("phone") || "").trim(),
+      email: String(fd.get("email") || "").trim(),
+      country: String(fd.get("country") || ""),
+      message: String(fd.get("message") || "").trim(),
+      page: window.location.href,
     };
-    if (formCc) payload._cc = formCc;
-    if (email) payload._replyto = email;
 
     setSending(true);
     setStatus(null);
     try {
+      if (!formEndpoint) throw new Error("form endpoint not set");
+      // text/plain keeps this a "simple" request, so Apps Script needs no CORS preflight.
       const res = await fetch(formEndpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload),
       });
-      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
-      if (!res.ok || String(data.success) !== "true") throw new Error("send failed");
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
+      if (!res.ok || data.ok !== true) throw new Error("send failed");
       form.reset();
       setStatus({ kind: "ok", text: "已送出，謝謝您！專人會盡快與您聯絡。Đã gửi, cảm ơn bạn! / Terkirim, terima kasih!" });
     } catch {

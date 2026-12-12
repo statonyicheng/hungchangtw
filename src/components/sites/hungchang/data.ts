@@ -131,10 +131,11 @@ export const registrationScope = [
   "其他與移民有關之|諮詢業務",
 ];
 
-// 線上諮詢表單：經 FormSubmit 寄出。主收件人第一次收到時須點信中的啟用連結。
-// 測試期間只寄給 yicheng.zeng@staton.com.tw（2026-12-12 使用者指示）；正式後再加 dixonyeh@gmail.com、dixon@hanqiaotw.com
-export const formEndpoint = "https://formsubmit.co/ajax/yicheng.zeng@staton.com.tw";
-export const formCc = "";
+// 線上諮詢表單：送到 Google Apps Script（yicheng.zeng@staton.com.tw 帳號），
+// 寫入「弘昌官網線上諮詢紀錄」試算表並寄通知信。收件人在 Apps Script 的 TEST_MODE 切換，網站不用改。
+// 部署後把 Web App 網址（https://script.google.com/macros/s/…/exec）填在這裡。
+export const formEndpoint =
+  "https://script.google.com/macros/s/AKfycbz5pMK6CebLIfyv97YBncgiDG7eyADuEFMHBFcGDBB4s919OYwdYuvnd8qkT53SSDpxCQ/exec";
 
 export const privacyNotice = [
   "1. 本公司就申請聯絡人填具之上開資料，僅作服務聯繫之用。",
