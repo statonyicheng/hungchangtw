@@ -94,9 +94,9 @@ function clean_(v) {
   return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, MAX_LEN);
 }
 
-// 防止試算表公式注入
+// 一律存成文字：防公式注入，也保留電話開頭的 0
 function safeCell_(v) {
-  return /^[=+\-@]/.test(v) ? "'" + v : v;
+  return /^[=+\-@\d]/.test(v) ? "'" + v : v;
 }
 
 function esc_(s) {
