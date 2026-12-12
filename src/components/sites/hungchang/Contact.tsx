@@ -53,10 +53,10 @@ export function Contact() {
       國籍: String(fd.get("country") || "（未選）"),
       諮詢內容: String(fd.get("message") || "").trim() || "（未填）",
       _subject: `弘昌官網線上諮詢：${name}`,
-      _cc: formCc,
       _template: "table",
       _captcha: "false",
     };
+    if (formCc) payload._cc = formCc;
     if (email) payload._replyto = email;
 
     setSending(true);

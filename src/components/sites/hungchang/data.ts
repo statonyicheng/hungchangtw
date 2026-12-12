@@ -132,8 +132,9 @@ export const registrationScope = [
 ];
 
 // 線上諮詢表單：經 FormSubmit 寄出。主收件人第一次收到時須點信中的啟用連結。
-export const formEndpoint = "https://formsubmit.co/ajax/dixonyeh@gmail.com";
-export const formCc = "yicheng.zeng@staton.com.tw,dixon@hanqiaotw.com";
+// 測試期間只寄給 yicheng.zeng@staton.com.tw（2026-12-12 使用者指示）；正式後再加 dixonyeh@gmail.com、dixon@hanqiaotw.com
+export const formEndpoint = "https://formsubmit.co/ajax/yicheng.zeng@staton.com.tw";
+export const formCc = "";
 
 export const privacyNotice = [
   "1. 本公司就申請聯絡人填具之上開資料，僅作服務聯繫之用。",
