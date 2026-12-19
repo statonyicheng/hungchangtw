@@ -101,22 +101,22 @@ export const stats = [
 ];
 
 export const services = [
-  { title: "結婚來臺・依親居留", sub: "Kết hôn・Menikah", body: "越南、印尼、柬埔寨配偶結婚來臺，停留、依親居留到定居一路代辦。", image: "/sites/hungchang/img/residence.jpg" },
-  { title: "歸化・臺灣身分證", sub: "Nhập quốc tịch・Naturalisasi", body: "歸化國籍、放棄原國籍證明、初設戶籍申領身分證。", image: "/sites/hungchang/img/naturalize.jpg" },
-  { title: "永久居留", sub: "Thẻ cư trú vĩnh viễn・APRC", body: "外僑永久居留證申請，條件評估與文件準備。", image: "/sites/hungchang/img/permanent.jpg" },
-  { title: "居留證延期・變更", sub: "Gia hạn ARC・Perpanjang ARC", body: "居留證延期、換發、住址及婚姻狀況變更登記。", image: "/sites/hungchang/img/passport.jpg" },
-  { title: "父母探親・停留簽證", sub: "Thăm thân・Kunjungan keluarga", body: "父母來臺探親、坐月子等非觀光旅遊停留簽證代辦。", image: "/sites/hungchang/img/visit.jpg" },
-  { title: "子女來臺居留・就學", sub: "Con cái sang Đài・Anak ke Taiwan", body: "子女來臺依親居留、入學及後續居留延期。", image: "/sites/hungchang/img/children.jpg" },
-  { title: "來臺留遊學", sub: "Du học・Studi di Taiwan", body: "語言學校、大專院校申請與學生居留手續。", image: "/sites/hungchang/img/study.jpg" },
-  { title: "翻譯驗證・移民諮詢", sub: "Dịch thuật・Penerjemahan", body: "越文、印尼文文件翻譯驗證，各項移民法規諮詢。", image: "/sites/hungchang/img/consult.jpg" },
+  { title: "結婚來臺・依親居留", sub: "Kết hôn・Menikah", body: "越南、印尼、柬埔寨配偶|結婚來臺，停留、依親居留|到定居|一路代辦。", image: "/sites/hungchang/img/residence.jpg" },
+  { title: "歸化・臺灣身分證", sub: "Nhập quốc tịch・Naturalisasi", body: "歸化國籍、放棄原國籍證明、初設戶籍|申領身分證。", image: "/sites/hungchang/img/naturalize.jpg" },
+  { title: "永久居留", sub: "Thẻ cư trú vĩnh viễn・APRC", body: "外僑|永久居留證|申請，條件評估|與文件準備。", image: "/sites/hungchang/img/permanent.jpg" },
+  { title: "居留證延期・變更", sub: "Gia hạn ARC・Perpanjang ARC", body: "居留證延期、換發、住址|及婚姻狀況|變更登記。", image: "/sites/hungchang/img/passport.jpg" },
+  { title: "父母探親・停留簽證", sub: "Thăm thân・Kunjungan keluarga", body: "父母來臺探親、坐月子等|非觀光旅遊|停留簽證代辦。", image: "/sites/hungchang/img/visit.jpg" },
+  { title: "子女來臺居留・就學", sub: "Con cái sang Đài・Anak ke Taiwan", body: "子女來臺|依親居留、入學|及後續|居留延期。", image: "/sites/hungchang/img/children.jpg" },
+  { title: "來臺留遊學", sub: "Du học・Studi di Taiwan", body: "語言學校、大專院校|申請與|學生居留手續。", image: "/sites/hungchang/img/study.jpg" },
+  { title: "翻譯驗證・移民諮詢", sub: "Dịch thuật・Penerjemahan", body: "越文、印尼文|文件|翻譯驗證，各項|移民法規諮詢。", image: "/sites/hungchang/img/consult.jpg" },
 ];
 
 export const process = [
-  { step: "01", title: "免費諮詢評估", body: "了解您的身分與需求，說明適用的申請項目與時程。" },
-  { step: "02", title: "文件準備", body: "列出所需文件清單，協助翻譯、驗證與表格填寫。" },
-  { step: "03", title: "代為送件", body: "由移民專業人員向移民署及相關機關遞件。" },
-  { step: "04", title: "進度追蹤", body: "隨時回報審核進度，補件即時通知處理。" },
-  { step: "05", title: "領件完成", body: "核准後協助領件，並提醒後續延期與變更期限。" },
+  { step: "01", title: "免費諮詢評估", body: "了解|您的身分|與需求，說明|適用的|申請項目|與時程。" },
+  { step: "02", title: "文件準備", body: "列出|所需文件|清單，協助|翻譯、驗證|與表格填寫。" },
+  { step: "03", title: "代為送件", body: "由移民專業人員|向移民署及|相關機關遞件。" },
+  { step: "04", title: "進度追蹤", body: "隨時回報|審核進度，補件即時|通知處理。" },
+  { step: "05", title: "領件完成", body: "核准後|協助領件，並提醒|後續延期|與變更期限。" },
 ];
 
 // 證書圖：身分證字號、出生日期已遮蔽（原檔在 CRM 261211網站 資料夾，切勿上傳未遮蔽版）
@@ -139,8 +139,8 @@ export const formEndpoint =
   "https://script.google.com/macros/s/AKfycbz5pMK6CebLIfyv97YBncgiDG7eyADuEFMHBFcGDBB4s919OYwdYuvnd8qkT53SSDpxCQ/exec";
 
 export const privacyNotice = [
-  "1. 本公司就申請聯絡人填具之上開資料，僅作服務聯繫之用。",
-  "2. 本公司非經 貴客戶書面同意或依法律規定，不得將上開個人資料提供予第三人。",
+  "1. 本公司|就申請聯絡人|填具之|上開資料，僅作|服務聯繫之用。",
+  "2. 本公司非經 |貴客戶|書面同意|或依法律規定，不得將|上開個人資料|提供予第三人。",
 ];
 
 // Google 商家檔案「弘昌移民服務有限公司」（客戶提供的分享連結）

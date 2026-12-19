@@ -3,6 +3,8 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* 弘昌網站：手機橫向、放大 200% 這類很矮的畫面 */
+@custom-variant short (@media (max-height: 500px) and (max-width: 1023.98px));
 
 /* 弘昌網站：中文斷行規則（避免最後一行只剩一兩個字、標點落在行首） */
 @layer base {
@@ -16,6 +18,13 @@
   }
   .hc-site :is(p, li, dd, address, label) {
     text-wrap-style: pretty;
+  }
+}
+
+@media (max-height: 500px) and (max-width: 1279.98px) {
+  /* 矮畫面時浮動聯絡按鈕改橫排，才不會被頁首切掉（不放進 layer，才能蓋過 flex-col） */
+  .hc-site :is(.hc-float, .hc-float-list) {
+    flex-direction: row;
   }
 }
 

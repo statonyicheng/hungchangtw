@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { services } from "./data";
+import { Phrases } from "./Text";
 
 function usePerView() {
   const [perView, setPerView] = useState(3);
@@ -74,14 +75,14 @@ export function Services() {
                       sizes="(min-width:1024px) 280px, (min-width:640px) 50vw, 100vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute top-3 left-3 rounded-full bg-hc-yellow px-2.5 py-0.5 font-roboto text-xs font-bold text-hc-navy">
+                    <span className="absolute top-3 left-3 rounded-full bg-hc-yellow px-2.5 py-0.5 font-roboto text-sm font-bold text-hc-navy lg:text-xs">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
                   <div className="p-5">
-                    <h3 className="font-roboto text-lg font-bold text-hc-navy">{s.title}</h3>
-                    <p className="mt-1 font-quicksand text-xs font-bold text-hc-brown">{s.sub}</p>
-                    <p className="mt-3 font-quicksand text-[15px] leading-7 text-[#333]">{s.body}</p>
+                    <h3 className="font-roboto text-lg font-bold text-hc-navy"><Phrases>{s.title}</Phrases></h3>
+                    <p className="mt-1 font-quicksand text-sm font-bold lg:text-xs text-hc-brown">{s.sub}</p>
+                    <p className="mt-3 font-quicksand text-base leading-7 text-[#333] lg:text-[15px]"><Phrases>{s.body}</Phrases></p>
                   </div>
                 </article>
               </li>
@@ -89,15 +90,17 @@ export function Services() {
           </ul>
         </div>
 
-        <div className="mt-8 flex justify-center gap-2 lg:hidden">
+        <div className="-mx-6 mt-4 flex flex-wrap justify-center max-[359px]:mx-auto max-[359px]:max-w-[176px] lg:hidden">
           {Array.from({ length: maxIndex + 1 }, (_, i) => (
             <button
               key={i}
               type="button"
               aria-label={`第 ${i + 1} 組`}
               onClick={() => setIndex(i)}
-              className={cn("h-1.5 rounded-full transition-all", i === current ? "w-8 bg-hc-blue" : "w-4 bg-hc-blue/25")}
-            />
+              className="flex size-11 items-center justify-center"
+            >
+              <span className={cn("h-1.5 rounded-full transition-all", i === current ? "w-8 bg-hc-blue" : "w-4 bg-hc-blue/25")} />
+            </button>
           ))}
         </div>
       </div>

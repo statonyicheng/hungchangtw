@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { cn } from "@/lib/utils";
 import { company, intro, langLabels, stats, type Lang } from "./data";
-import { Nb, Phrases } from "./Text";
+import { Phrases } from "./Text";
 import { CountUp } from "./CountUp";
 
 export function Intro() {
@@ -23,10 +23,10 @@ export function Intro() {
             <span className="whitespace-nowrap">走過每一步</span>
           </h2>
           <p className="mt-6 font-quicksand text-base leading-8 text-[#333]">
-            <Nb>{`弘昌移民服務有限公司於${company.founded}在桃園成立，為內政部移民署核准註冊之合法移民業務機構（註冊登記證第 ${company.registration} 號），並為中華民國移民商業同業公會會員。`}</Nb>
+            <Phrases>{`弘昌移民服務有限公司|於${company.founded}|在桃園成立，為|內政部移民署|核准註冊之|合法移民業務機構|（註冊登記證第 ${company.registration} 號），並為|中華民國移民商業同業公會會員。`}</Phrases>
           </p>
           <p className="mt-4 font-quicksand text-base leading-8 text-[#333]">
-            我們專精越南、印尼、柬埔寨三國來臺手續，從結婚來臺、依親居留、永久居留到歸化定居，由領有移民署「移民專業人員資格證明書」的同仁親自辦理，合法、透明、可追蹤。
+            <Phrases>我們專精|越南、印尼、柬埔寨|三國|來臺手續，從|結婚來臺、依親居留、永久居留|到歸化定居，由領有|移民署|「移民專業人員資格證明書」|的同仁|親自辦理，合法、透明、可追蹤。</Phrases>
           </p>
           <div className="relative mt-8 grid grid-cols-2 gap-3">
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
@@ -48,7 +48,7 @@ export function Intro() {
                 aria-selected={lang === l}
                 onClick={() => setLang(l)}
                 className={cn(
-                  "rounded-full px-4 py-1.5 font-quicksand text-sm font-bold transition-colors",
+                  "min-h-11 rounded-full px-4 py-1.5 font-quicksand text-sm font-bold transition-colors lg:min-h-0",
                   lang === l ? "bg-hc-blue text-white" : "bg-hc-blue/8 text-hc-blue hover:bg-hc-blue/15",
                 )}
               >
@@ -57,9 +57,18 @@ export function Intro() {
             ))}
           </div>
           <p className="mt-6 font-opensans text-base font-bold text-hc-brown">合法 | 專業 | 透明 | 可靠</p>
-          <p className="font-opensans text-sm font-bold text-hc-brown/80">HỢP PHÁP | CHUYÊN NGHIỆP | RESMI | TERPERCAYA</p>
-          <h3 className="mt-5 font-roboto text-xl leading-snug font-bold text-hc-navy md:text-2xl">{block.title}</h3>
-          <ul className="mt-5 space-y-2.5 font-quicksand text-[15px] leading-7 text-[#222] md:text-base" lang={lang === "zh" ? "zh-Hant" : lang}>
+          <p className="font-opensans text-sm font-bold text-hc-brown/80"><span className="whitespace-nowrap">HỢP PHÁP |</span> <span className="whitespace-nowrap">CHUYÊN NGHIỆP |</span> <span className="whitespace-nowrap">RESMI |</span> <span className="whitespace-nowrap">TERPERCAYA</span></p>
+          <h3 className="mt-5 font-roboto text-xl leading-snug font-bold text-hc-navy md:text-2xl">
+            {lang === "zh"
+              ? block.title.split(" ").map((t, i) => (
+                  <Fragment key={t}>
+                    {i > 0 && " "}
+                    <span className="whitespace-nowrap">{t}</span>
+                  </Fragment>
+                ))
+              : block.title}
+          </h3>
+          <ul className="mt-5 space-y-2.5 font-quicksand text-base leading-7 text-[#222]" lang={lang === "zh" ? "zh-Hant" : lang}>
             {block.lines.map((line) => (
               <li key={line} className="border-b border-dashed border-hc-blue/15 pb-2.5 last:border-0">
                 {lang === "zh" ? <Phrases>{line}</Phrases> : line}
@@ -76,7 +85,7 @@ export function Intro() {
               <p className="font-roboto text-3xl font-bold text-hc-yellow md:text-4xl">
                 <CountUp value={s.value} delay={i * 120} />
               </p>
-              <p className="mt-1 font-quicksand text-sm md:text-base">{s.label}</p>
+              <p className="mt-1 font-quicksand text-sm md:text-base"><Phrases>{s.label}</Phrases></p>
             </li>
           ))}
         </ul>

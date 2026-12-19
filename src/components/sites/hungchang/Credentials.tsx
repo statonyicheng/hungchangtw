@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { company, process, registrationScope, specialists } from "./data";
 import { Phrases } from "./Text";
+import { useOverlay } from "./useOverlay";
 
 export function Process() {
   return (
@@ -21,7 +22,7 @@ export function Process() {
             >
               <p className="font-roboto text-4xl font-bold text-hc-yellow transition-transform duration-300 ease-out group-hover:scale-110 origin-left">{p.step}</p>
               <h3 className="mt-3 font-roboto text-lg font-bold">{p.title}</h3>
-              <p className="mt-2 font-quicksand text-sm leading-6 text-white/80">{p.body}</p>
+              <p className="mt-2 font-quicksand text-base leading-7 text-white/80 lg:text-sm lg:leading-6"><Phrases>{p.body}</Phrases></p>
             </li>
           ))}
         </ol>
@@ -32,12 +33,7 @@ export function Process() {
 
 export function Credentials() {
   const [zoom, setZoom] = useState<{ src: string; alt: string } | null>(null);
-  useEffect(() => {
-    if (!zoom) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setZoom(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [zoom]);
+  useOverlay(zoom !== null, () => setZoom(null));
   const registration = { src: "/sites/hungchang/img/registration.jpg", alt: "內政部移民署 移民業務機構註冊登記證 第 C0094 號" };
 
   return (
@@ -46,20 +42,19 @@ export function Credentials() {
         <p className="font-roboto text-sm font-bold tracking-[0.25em] text-hc-brown">LICENSED & CERTIFIED</p>
         <h2 className="mt-3 font-roboto text-[30px] font-bold text-hc-navy md:text-[38px]">合法資格</h2>
         <p className="mt-4 max-w-[720px] font-quicksand text-base leading-8 text-[#333]">
-          依「入出國及移民法」及「移民業務機構及其從業人員輔導管理辦法」，經營移民業務須向移民署申請註冊登記，
-          並置有領證之移民專業人員。委託前，請認明合法立案機構。
+          <Phrases>依「入出國及移民法」|及「移民業務機構|及其從業人員|輔導管理辦法」，經營|移民業務|須向移民署|申請|註冊登記， |並置有領證之|移民專業人員。委託前，請認明|合法立案機構。</Phrases>
         </p>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[340px_1fr]">
           <button
             type="button"
             onClick={() => setZoom(registration)}
-            className="group relative self-start overflow-hidden rounded-xl border-4 border-white bg-white text-left shadow-[0_10px_40px_rgba(16,40,90,0.12)] lg:sticky lg:top-28"
+            className="group relative w-full max-w-[420px] self-start justify-self-center overflow-hidden rounded-xl border-4 border-white bg-white text-left shadow-[0_10px_40px_rgba(16,40,90,0.12)] lg:sticky lg:top-28 lg:max-w-none"
           >
             <div className="relative aspect-[910/1286]">
-              <Image src={registration.src} alt={registration.alt} fill sizes="340px" className="object-contain" />
+              <Image src={registration.src} alt={registration.alt} fill sizes="(min-width: 1024px) 340px, (min-width: 480px) 420px, 90vw" className="object-contain" />
             </div>
-            <span className="absolute right-3 bottom-3 rounded-full bg-hc-navy/85 px-3 py-1 font-quicksand text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
+            <span className="absolute right-3 bottom-3 rounded-full bg-hc-navy/85 px-3 py-1 font-quicksand text-sm text-white transition-opacity group-hover:opacity-100 lg:text-xs lg:opacity-0 lg:pointer-coarse:opacity-100">
               點擊放大
             </span>
           </button>
@@ -72,14 +67,14 @@ export function Credentials() {
                 </h3>
                 <span className="rounded bg-hc-yellow px-2 py-0.5 font-roboto text-sm font-bold text-hc-navy">第 {company.registration} 號</span>
               </div>
-              <dl className="mt-5 grid gap-x-8 gap-y-2 font-quicksand text-[15px] leading-7 text-[#333] sm:grid-cols-2">
+              <dl className="mt-5 grid gap-x-8 gap-y-2 font-quicksand text-base leading-7 text-[#333] sm:grid-cols-2 lg:text-[15px]">
                 <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">負責人</dt><dd className="whitespace-nowrap">董事 葉爾燕</dd></div>
                 <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">資本額</dt><dd className="whitespace-nowrap">{company.capital}</dd></div>
                 <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">核准日期</dt><dd className="whitespace-nowrap">{company.registrationDate}</dd></div>
                 <div className="flex gap-2"><dt className="shrink-0 font-bold text-hc-blue">統一編號</dt><dd className="whitespace-nowrap">{company.taxId}</dd></div>
               </dl>
               <p className="mt-5 font-quicksand text-sm font-bold text-hc-brown">核准營業範圍</p>
-              <ul className="mt-2 space-y-1 font-quicksand text-[15px] leading-7 text-[#333]">
+              <ul className="mt-2 space-y-1 font-quicksand text-base leading-7 lg:text-[15px] text-[#333]">
                 {registrationScope.map((s, i) => (
                   <li key={s}>
                     <Phrases>{`（${["一", "二", "三"][i]}）${s}`}</Phrases>
@@ -117,26 +112,26 @@ export function Credentials() {
                           className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                         />
                       </div>
-                      <span className="absolute right-2 bottom-2 rounded-full bg-hc-navy/85 px-2.5 py-0.5 font-quicksand text-xs text-white">
+                      <span className="absolute right-2 bottom-2 rounded-full bg-hc-navy/85 px-2.5 py-0.5 font-quicksand text-sm text-white lg:text-xs">
                         點擊放大
                       </span>
                     </button>
-                    <p className="font-quicksand text-xs font-bold text-hc-brown">{p.role}</p>
+                    <p className="font-quicksand text-sm font-bold text-hc-brown lg:text-xs">{p.role}</p>
                     <p className="mt-1 font-roboto text-xl font-bold text-hc-navy">
                       <span className="whitespace-nowrap">{p.name}</span>
                       {p.nameEn && <span className="block text-sm font-medium whitespace-nowrap text-[#666]">{p.nameEn}</span>}
                     </p>
                     <dl className="mt-3 space-y-2 font-quicksand text-sm leading-6 text-[#444]">
                       <div>
-                        <dt className="text-xs font-bold text-hc-blue">證書編號</dt>
+                        <dt className="text-sm font-bold text-hc-blue lg:text-xs">證書編號</dt>
                         <dd className="whitespace-nowrap">{p.certNo} 號</dd>
                       </div>
                       <div>
-                        <dt className="text-xs font-bold text-hc-blue">發證日期</dt>
+                        <dt className="text-sm font-bold text-hc-blue lg:text-xs">發證日期</dt>
                         <dd className="whitespace-nowrap">{p.issued}</dd>
                       </div>
                       <div>
-                        <dt className="text-xs font-bold text-hc-blue">訓練</dt>
+                        <dt className="text-sm font-bold text-hc-blue lg:text-xs">訓練</dt>
                         <dd><span className="whitespace-nowrap">40 小時課程</span><span className="whitespace-nowrap">經測驗合格</span></dd>
                       </div>
                     </dl>
@@ -156,13 +151,13 @@ export function Credentials() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
           onClick={() => setZoom(null)}
         >
-          <div className="relative h-[90vh] w-full max-w-[680px]">
+          <div className="relative h-[90vh] w-full max-w-[680px] supports-[height:100dvh]:h-[90dvh]">
             <Image src={zoom.src} alt={zoom.alt} fill sizes="680px" className="object-contain" />
           </div>
           <button
             type="button"
             aria-label="關閉"
-            className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-full bg-white/90 text-xl text-hc-navy"
+            className="absolute top-4 right-4 flex size-11 items-center justify-center rounded-full bg-white/90 text-xl text-hc-navy"
           >
             ×
           </button>

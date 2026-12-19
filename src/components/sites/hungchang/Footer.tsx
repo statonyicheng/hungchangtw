@@ -15,7 +15,7 @@ export function Footer() {
           <Image src="/sites/hungchang/brand/logo.png" alt="" width={96} height={96} className="size-12" />
           <div>
             <p className="font-roboto text-base font-bold text-white">{company.nameZh}</p>
-            <p className="font-roboto text-[11px] tracking-[0.1em]">{company.nameEn}</p>
+            <p className="font-roboto text-sm tracking-[0.06em] lg:text-[11px] lg:tracking-[0.1em]"><span className="whitespace-nowrap">HUNG CHANG TO IMMIGRATE</span> <span className="whitespace-nowrap">SERVICE CO., LTD.</span></p>
             <SocialLinks size="sm" className="mt-3" />
           </div>
         </div>
@@ -31,8 +31,8 @@ export function Footer() {
           </p>
         </div>
       </div>
-      <p className="border-t border-white/10 py-4 text-center font-quicksand text-xs text-white/45">
-        © 2026 {company.nameZh} All Rights Reserved.
+      <p className="border-t border-white/10 px-12 py-4 text-center font-quicksand text-sm text-white/45 lg:text-xs">
+        <span className="whitespace-nowrap">© 2026 {company.nameZh}</span> <span className="whitespace-nowrap">All Rights Reserved.</span>
       </p>
     </footer>
   );
@@ -40,6 +40,8 @@ export function Footer() {
 
 export function FloatingButtons() {
   const [showTop, setShowTop] = useState(false);
+  // Below 1280px the stack would cover page content, so it folds into one button.
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 300);
@@ -49,7 +51,8 @@ export function FloatingButtons() {
   }, []);
 
   return (
-    <div className="fixed right-4 bottom-8 z-30 flex flex-col items-center gap-3 md:right-7">
+    <div className="hc-float fixed right-1 bottom-4 z-30 flex flex-col items-center gap-3 xl:right-7 xl:bottom-8">
+      <div id="hc-float-list" className={cn("hc-float-list flex-col items-center gap-3 xl:flex", open ? "flex" : "hidden")}>
       {socials.map((s) => (
         <a
           key={s.key}
@@ -84,7 +87,20 @@ export function FloatingButtons() {
         <svg viewBox="0 0 24 14" className="h-2.5 w-5" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
           <path d="M2 12L12 2l10 10" />
         </svg>
-        <span className="mt-0.5 font-roboto text-[11px] font-bold">TOP</span>
+        <span className="mt-0.5 font-roboto text-sm font-bold xl:text-[11px]">TOP</span>
+      </button>
+      </div>
+      <button
+        type="button"
+        aria-label={open ? "收合聯絡按鈕" : "展開聯絡按鈕"}
+        aria-expanded={open}
+        aria-controls="hc-float-list"
+        onClick={() => setOpen((o) => !o)}
+        className="flex size-11 items-center justify-center rounded-full bg-hc-yellow text-hc-navy shadow-lg xl:hidden"
+      >
+        <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d={open ? "M6 6l12 12M18 6L6 18" : "M4 5h16v11H11l-5 4v-4H4zM8 10.5h.01M12 10.5h.01M16 10.5h.01"} />
+        </svg>
       </button>
     </div>
   );

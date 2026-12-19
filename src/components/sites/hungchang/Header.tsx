@@ -4,10 +4,20 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { company, navItems } from "./data";
+import { useOverlay } from "./useOverlay";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  useOverlay(open, () => setOpen(false));
+  useEffect(() => {
+    // The desktop menu takes over at 1024px; close the mobile one so the page is never left locked.
+    const lg = window.matchMedia("(min-width: 1024px)");
+    const close = () => setOpen(false);
+    lg.addEventListener("change", close);
+    return () => lg.removeEventListener("change", close);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -27,8 +37,8 @@ export function Header() {
               <span className="block font-roboto text-[clamp(15px,4.6vw,20px)] font-bold tracking-wider whitespace-nowrap text-hc-navy">
                 {company.nameZh}
               </span>
-              <span className="block font-roboto text-[clamp(7px,2.2vw,11px)] font-medium tracking-[0.08em] whitespace-nowrap text-hc-brown md:tracking-[0.12em]">
-                {company.nameEn}
+              <span className="block font-roboto text-[11px] font-medium tracking-[0.04em] text-hc-brown sm:tracking-[0.08em] md:tracking-[0.12em]">
+                <span className="block whitespace-nowrap sm:inline">HUNG CHANG TO IMMIGRATE</span> <span className="block whitespace-nowrap sm:inline">SERVICE CO., LTD.</span>
               </span>
             </span>
           </a>
@@ -57,8 +67,9 @@ export function Header() {
             type="button"
             aria-label="選單"
             aria-expanded={open}
+            aria-controls="hc-mobile-nav"
             onClick={() => setOpen((o) => !o)}
-            className="flex h-10 w-11 items-center justify-center lg:hidden"
+            className="flex size-11 shrink-0 items-center justify-center lg:hidden"
           >
             <span className="flex w-[22px] flex-col gap-[5px]">
               <span className={cn("h-[3px] rounded bg-hc-navy transition-transform", open && "translate-y-2 rotate-45")} />
@@ -69,8 +80,10 @@ export function Header() {
         </div>
 
         <nav
+          id="hc-mobile-nav"
+          aria-label="選單"
           className={cn(
-            "absolute inset-x-0 top-[84px] bg-white shadow-md transition-[opacity,visibility] lg:hidden",
+            "absolute inset-x-0 top-[84px] max-h-[calc(100vh-84px)] overflow-y-auto overscroll-contain bg-white supports-[height:100dvh]:max-h-[calc(100dvh-84px)] shadow-md transition-[opacity,visibility] lg:hidden",
             open ? "visible opacity-100" : "invisible opacity-0",
           )}
         >

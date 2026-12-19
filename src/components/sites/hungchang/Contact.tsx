@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { company, formEndpoint, mapLink, mapSrc, privacyNotice } from "./data";
 import { SocialLinks } from "./Social";
-import { Nb } from "./Text";
+import { Nb, Phrases } from "./Text";
+import { useOverlay } from "./useOverlay";
 
 const fields = [
   { name: "name", label: "姓名 Họ tên / Nama", type: "text", required: true },
@@ -12,7 +13,7 @@ const fields = [
 ];
 
 const inputClass =
-  "w-full rounded-md border border-hc-blue/20 bg-white px-3 py-2 font-quicksand text-base text-black focus:border-hc-blue focus:outline-none";
+  "min-h-11 w-full rounded-md border border-hc-blue/20 bg-white px-3 py-2 font-quicksand text-base text-black focus:border-hc-blue focus:outline-none lg:min-h-0";
 
 function Flags() {
   return (
@@ -38,6 +39,7 @@ export function Contact() {
   const [showNotice, setShowNotice] = useState(false);
   const [status, setStatus] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [sending, setSending] = useState(false);
+  useOverlay(showNotice, () => setShowNotice(false));
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -66,9 +68,9 @@ export function Contact() {
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
       if (!res.ok || data.ok !== true) throw new Error("send failed");
       form.reset();
-      setStatus({ kind: "ok", text: "已送出，謝謝您！專人會盡快與您聯絡。Đã gửi, cảm ơn bạn! / Terkirim, terima kasih!" });
+      setStatus({ kind: "ok", text: "已送出，謝謝您！|專人會|盡快與您聯絡。|Đã gửi, cảm ơn bạn! / Terkirim, terima kasih!" });
     } catch {
-      setStatus({ kind: "err", text: `送出失敗，請稍後再試，或直接來電 ${company.tel}。` });
+      setStatus({ kind: "err", text: `送出失敗，請稍後再試，或|直接來電 |${company.tel}。` });
     } finally {
       setSending(false);
     }
@@ -76,9 +78,9 @@ export function Contact() {
 
   const rows: [string, React.ReactNode][] = [
     ["地址", <Nb key="a">{company.address}</Nb>],
-    ["電話", <a key="t" href={company.telHref} className="whitespace-nowrap text-hc-blue underline-offset-4 hover:underline">{company.tel}</a>],
+    ["電話", <a key="t" href={company.telHref} className="inline-flex min-h-11 min-w-11 items-center whitespace-nowrap text-hc-blue underline-offset-4 hover:underline lg:inline lg:min-h-0">{company.tel}</a>],
     ["傳真", <span key="f" className="whitespace-nowrap">{company.fax}</span>],
-    ["E-mail", <a key="m" href={`mailto:${company.email}`} className="whitespace-nowrap text-hc-blue underline-offset-4 hover:underline">{company.email}</a>],
+    ["E-mail", <a key="m" href={`mailto:${company.email}`} className="inline-flex min-h-11 min-w-11 items-center whitespace-nowrap text-hc-blue underline-offset-4 hover:underline lg:inline lg:min-h-0">{company.email}</a>],
     ["WeChat", company.wechat],
     ["負責人", <Nb key="c">{company.chairman}</Nb>],
   ];
@@ -92,7 +94,7 @@ export function Contact() {
             <span className="whitespace-nowrap">弘昌移民</span>
             <span className="whitespace-nowrap">服務有限公司</span>
           </h2>
-          <p className="mt-1 font-roboto text-xs font-medium tracking-[0.15em] text-hc-navy/70 md:text-sm">
+          <p className="mt-1 font-roboto text-sm font-medium tracking-[0.1em] text-hc-navy/70 sm:tracking-[0.15em]">
             <span className="whitespace-nowrap">HUNG CHANG TO IMMIGRATE</span> <span className="whitespace-nowrap">SERVICE CO., LTD.</span>
           </p>
         </div>
@@ -100,9 +102,9 @@ export function Contact() {
 
         <div className="mt-12 grid gap-8 md:grid-cols-2">
           <div className="flex flex-col rounded-xl bg-white p-6 shadow-[0_6px_24px_rgba(16,40,90,0.07)] md:p-8">
-            <dl className="space-y-3 font-quicksand text-[15px] leading-7 text-[#222] sm:text-base">
+            <dl className="space-y-3 font-quicksand text-base leading-7 text-[#222]">
               {rows.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[60px_1fr] gap-2 sm:grid-cols-[72px_1fr]">
+                <div key={k} className="grid grid-cols-[72px_1fr] items-baseline gap-2 lg:items-stretch">
                   <dt className="font-bold text-hc-brown">{k}</dt>
                   <dd>{v}</dd>
                 </div>
@@ -132,7 +134,7 @@ export function Contact() {
               href={mapLink}
               target="_blank"
               rel="noreferrer"
-              className="mt-3 inline-flex items-center justify-center gap-2 self-start rounded-full border-2 border-hc-blue px-5 py-2 font-quicksand text-sm font-bold whitespace-nowrap text-hc-blue transition-colors hover:bg-hc-blue hover:text-white"
+              className="mt-3 inline-flex items-center justify-center min-h-11 gap-2 self-start rounded-full border-2 border-hc-blue px-5 py-2 lg:min-h-0 font-quicksand text-sm font-bold whitespace-nowrap text-hc-blue transition-colors hover:bg-hc-blue hover:text-white"
             >
               <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
                 <path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" />
@@ -143,17 +145,17 @@ export function Contact() {
 
           <form onSubmit={handleSubmit} className="flex flex-col rounded-xl bg-white p-6 shadow-[0_6px_24px_rgba(16,40,90,0.07)] md:p-8">
             <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-            <h3 className="font-roboto text-xl font-bold text-hc-navy">線上諮詢 Tư vấn trực tuyến</h3>
-            <p className="mt-1 font-quicksand text-sm text-[#555]">留下聯絡方式，專人將以中文、越文或印尼文回覆您。</p>
+            <h3 className="font-roboto text-xl font-bold text-hc-navy"><span className="whitespace-nowrap">線上諮詢</span> <span className="whitespace-nowrap">Tư vấn trực tuyến</span></h3>
+            <p className="mt-1 font-quicksand text-sm text-[#555]"><Phrases>留下|聯絡方式，專人將以|中文、越文|或印尼文|回覆您。</Phrases></p>
             <div className="mt-6 space-y-4">
               {fields.map((f) => (
-                <label key={f.name} className="block font-quicksand text-[15px] text-[#222]">
+                <label key={f.name} className="block font-quicksand text-base text-[#222] lg:text-[15px]">
                   {f.required && <span className="mr-0.5 text-[#dc3545]">*</span>}
                   {f.label}
                   <input name={f.name} type={f.type} required={f.required} className={`${inputClass} mt-1 block`} />
                 </label>
               ))}
-              <label className="block font-quicksand text-[15px] text-[#222]">
+              <label className="block font-quicksand text-base text-[#222] lg:text-[15px]">
                 國籍 Quốc tịch / Kewarganegaraan
                 <select name="country" className={`${inputClass} mt-1 block`} defaultValue="">
                   <option value="" disabled>請選擇</option>
@@ -164,7 +166,7 @@ export function Contact() {
                   <option>其他 Other</option>
                 </select>
               </label>
-              <label className="block font-quicksand text-[15px] text-[#222]">
+              <label className="block font-quicksand text-base text-[#222] lg:text-[15px]">
                 諮詢內容 Nội dung / Pesan
                 <textarea name="message" rows={4} className={`${inputClass} mt-1 block resize-y`} />
               </label>
@@ -172,7 +174,7 @@ export function Contact() {
 
             <div className="mt-auto pt-6">
               <div className="flex justify-end">
-                <button type="button" onClick={() => setShowNotice(true)} className="font-quicksand text-sm text-hc-blue underline underline-offset-4">
+                <button type="button" onClick={() => setShowNotice(true)} className="min-h-11 font-quicksand text-sm text-hc-blue underline lg:min-h-0 underline-offset-4">
                   個資聲明
                 </button>
               </div>
@@ -188,7 +190,7 @@ export function Contact() {
                   role="status"
                   className={`mt-3 rounded-lg px-4 py-3 font-quicksand text-sm ${status.kind === "ok" ? "bg-[#e8f6ec] text-[#1d6b34]" : "bg-[#fdecec] text-[#a12a2a]"}`}
                 >
-                  {status.text}
+                  <Phrases>{status.text}</Phrases>
                 </p>
               )}
             </div>
@@ -204,14 +206,14 @@ export function Contact() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
           onClick={() => setShowNotice(false)}
         >
-          <div className="w-full max-w-md rounded-xl bg-white p-6 font-quicksand" onClick={(e) => e.stopPropagation()}>
+          <div className="flex max-h-[calc(100vh-2rem)] w-full max-w-md flex-col rounded-xl bg-white p-6 font-quicksand supports-[height:100dvh]:max-h-[calc(100dvh-2rem)]" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-lg font-bold text-hc-navy">個資聲明</h3>
-            <div className="mt-3 space-y-2 text-sm leading-6">
+            <div className="mt-3 min-h-0 space-y-2 overflow-y-auto overscroll-contain text-base leading-7 lg:text-sm lg:leading-6">
               {privacyNotice.map((line) => (
-                <p key={line}>{line}</p>
+                <p key={line}><Phrases>{line}</Phrases></p>
               ))}
             </div>
-            <button type="button" onClick={() => setShowNotice(false)} className="mt-5 h-10 w-full rounded-full bg-hc-blue text-sm font-bold text-white">
+            <button type="button" onClick={() => setShowNotice(false)} className="mt-5 h-11 w-full shrink-0 rounded-full bg-hc-blue text-sm font-bold text-white">
               關閉
             </button>
           </div>

@@ -16,17 +16,24 @@ const KEEP = new RegExp(
   "g",
 );
 
-/** Chinese list text: lines may only break after punctuation (、：，・／), never mid-phrase. */
+/** Chinese text: lines may only break after punctuation or at a "|" mark, never mid-phrase. Latin-only parts wrap normally. */
 export function Phrases({ children }: { children: string }) {
   // "|" marks an extra allowed break point and is not displayed.
-  const parts = children.split(/(?<=[、：，。・／/])|\|/);
+  const parts = children.split(/\||(?<=[、：，。；・／/])/);
   return (
     <Fragment>
-      {parts.filter(Boolean).map((p, i) => (
-        <span key={i} className="whitespace-nowrap">
-          {p}
-        </span>
-      ))}
+      {parts.filter(Boolean).map((p, i) => {
+        // A space inside a nowrap span is not a break point, so keep the edge spaces outside.
+        const text = p.trim();
+        const keep = /[\u4e00-\u9fff]|^\(?\d[\d()\s-]+。?$|^\(\d/.test(text);
+        return (
+          <Fragment key={i}>
+            {p.startsWith(" ") && " "}
+            {text && <span className={keep ? "whitespace-nowrap" : undefined}>{text}</span>}
+            {text && p.endsWith(" ") && " "}
+          </Fragment>
+        );
+      })}
     </Fragment>
   );
 }

@@ -68,7 +68,7 @@ export function SocialLinks({ size = "md", withLabel = false, className }: { siz
             rel={s.href ? "noreferrer" : undefined}
             aria-label={s.label}
             title={s.label}
-            className="flex items-center gap-2 transition-transform hover:-translate-y-0.5"
+            className="flex min-h-11 min-w-11 items-center gap-2 transition-transform hover:-translate-y-0.5 lg:min-h-0 lg:min-w-0"
           >
             <SocialIcon name={s.key} className={size === "sm" ? "size-8" : "size-11"} />
             {withLabel && <span className="font-quicksand text-sm font-bold text-[#222]">{s.label}</span>}
