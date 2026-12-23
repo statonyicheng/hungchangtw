@@ -9,7 +9,7 @@ const GA_ID = "G-89BXGD5BH4";
 const SELF = "'self' https://hungchangtw.com";
 // Analytics falls back to www.google.com/g/collect when its own host is unreachable.
 const GA_HOSTS = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com";
-const TRANSLATE = "https://translate.google.com https://translate.googleapis.com https://www.gstatic.com";
+const TRANSLATE = "https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com";
 const CSP = [
   `default-src ${SELF}`,
   `script-src ${SELF} 'unsafe-inline' https://www.googletagmanager.com ${TRANSLATE}`,
