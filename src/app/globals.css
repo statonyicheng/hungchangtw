@@ -28,6 +28,15 @@
   }
 }
 
+/* 弘昌網站：被其他網站嵌入時不顯示；圖片不能拖曳或長按儲存（文字維持可選取） */
+html[data-framed] {
+  display: none;
+}
+.hc-site :is(img, video) {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

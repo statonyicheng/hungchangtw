@@ -53,6 +53,7 @@ export function Contact() {
       country: String(fd.get("country") || ""),
       message: String(fd.get("message") || "").trim(),
       page: window.location.href,
+      _t: Math.round(performance.now()), // time on page; the backend treats instant submits as bots
     };
 
     setSending(true);

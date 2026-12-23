@@ -132,8 +132,8 @@ export const registrationScope = [
   "其他與移民有關之|諮詢業務",
 ];
 
-// 線上諮詢表單：送到 Google Apps Script（yicheng.zeng@staton.com.tw 帳號），
-// 寫入「弘昌官網線上諮詢紀錄」試算表並寄通知信。收件人在 Apps Script 的 TEST_MODE 切換，網站不用改。
+// 線上諮詢表單：送到 Google Apps Script，
+// 寫入「弘昌官網線上諮詢紀錄」試算表並寄通知信。收件人設在 Apps Script 的「指令碼屬性」，網站不用改。
 // 部署後把 Web App 網址（https://script.google.com/macros/s/…/exec）填在這裡。
 export const formEndpoint =
   "https://script.google.com/macros/s/AKfycbz5pMK6CebLIfyv97YBncgiDG7eyADuEFMHBFcGDBB4s919OYwdYuvnd8qkT53SSDpxCQ/exec";
